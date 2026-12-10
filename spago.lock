@@ -219,7 +219,9 @@
         "subdir": "packages/go-websocket"
       },
       "mog": {
-        "path": "/Users/mark/Developer/purescript-mog/packages/mog"
+        "git": "https://github.com/rowtype-yoga/purescript-mog.git",
+        "ref": "v0.1.0",
+        "subdir": "packages/mog"
       }
     }
   },
@@ -984,8 +986,10 @@
       ]
     },
     "mog": {
-      "type": "local",
-      "path": "/Users/mark/Developer/purescript-mog/packages/mog",
+      "type": "git",
+      "url": "https://github.com/rowtype-yoga/purescript-mog.git",
+      "rev": "51104e257674267ddefc24b2a981e9d7017bcd08",
+      "subdir": "packages/mog",
       "dependencies": [
         "effect",
         "either",

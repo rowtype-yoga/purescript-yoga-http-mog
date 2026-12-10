@@ -55,7 +55,9 @@ package:
 workspace:
   extraPackages:
     mog:
-      path: /Users/mark/Developer/purescript-mog/packages/mog
+      git: https://github.com/rowtype-yoga/purescript-mog.git
+      ref: v0.1.0
+      subdir: packages/mog
     go-bytes:
       git: https://github.com/i-am-the-slime/purescript-go.git
       ref: v0.12.0
