@@ -1,10 +1,10 @@
 package:
-  name: yoga-go-http-om-example
+  name: yoga-http-mog-example
   dependencies:
     - aff: ">=8.0.1 <9.0.0"
     - console: ">=6.1.1 <7.0.0"
     - effect: ">=4.0.1 <5.0.0"
     - go-io: "*"
     - prelude: ">=6.0.3 <7.0.0"
-    - yoga-go-http-om: "*"
+    - yoga-http-mog: "*"
     - yoga-om: ">=1.5.2 <3.0.0"

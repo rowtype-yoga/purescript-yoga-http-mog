@@ -1,4 +1,4 @@
-module Yoga.Go.HTTP.Om.Route.HandleResponse
+module Yoga.HTTP.Mog.Route.HandleResponse
   ( class HandleResponse
   , handleResponse
   , class HandleResponseRL
@@ -20,8 +20,8 @@ import Type.Proxy (Proxy(..))
 import Yoga.HTTP.API.Route.Response (Response(..))
 import Yoga.HTTP.API.Route.StatusCode (StatusCode(..), class StatusCodeMap, statusCodeFor)
 import Yoga.JSON (class WriteForeign, writeImpl, writeJSON)
-import Yoga.Go.HTTP.Om.Route.SetHeaders (class SetHeaders, setHeaders)
-import Yoga.Go.HTTP.Om.Server (Reply, ReplyBody(..))
+import Yoga.HTTP.Mog.Route.SetHeaders (class SetHeaders, setHeaders)
+import Yoga.HTTP.Mog.Server (Reply, ReplyBody(..))
 
 class HandleResponse (respVariant :: Row Type) where
   handleResponse :: Proxy respVariant -> Variant respVariant -> Reply

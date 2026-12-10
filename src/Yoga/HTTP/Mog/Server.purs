@@ -1,4 +1,4 @@
-module Yoga.Go.HTTP.Om.Server
+module Yoga.HTTP.Mog.Server
   ( Server
   , Port(..)
   , Host(..)
@@ -392,7 +392,7 @@ foreign import serveRouteImpl :: RequestHandle -> Effect Unit -> Effect Unit
 foreign import takeOverImpl :: TakeOver -> RequestHandle -> Effect Unit
 
 -- | The request's Go context: done once the client hangs up, and carrying what middleware put in
--- | it, such as the span `Yoga.Go.HTTP.Om.Telemetry.tracing` started.
+-- | it, such as the span `Yoga.HTTP.Mog.Telemetry.tracing` started.
 requestContext :: RequestHandle -> Effect Context
 requestContext = requestContextImpl
 

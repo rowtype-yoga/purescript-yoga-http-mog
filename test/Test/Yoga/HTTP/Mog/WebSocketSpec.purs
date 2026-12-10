@@ -1,4 +1,4 @@
-module Test.Yoga.Go.HTTP.WebSocketSpec (spec) where
+module Test.Yoga.HTTP.Mog.WebSocketSpec (spec) where
 
 import Prelude
 
@@ -16,7 +16,7 @@ import Go.Net.WebSocket (CloseReason(..), Connection)
 import Go.Net.WebSocket as WebSocket
 import Test.Spec (Spec, describe, it)
 import Test.Spec.Assertions (shouldEqual)
-import Yoga.Go.HTTP.Om.Server (Host(..), Port(..), RequestData, Server, addTakeOver, close, createServer, defaultServerOptions, listen)
+import Yoga.HTTP.Mog.Server (Host(..), Port(..), RequestData, Server, addTakeOver, close, createServer, defaultServerOptions, listen)
 
 spec :: Spec Unit
 spec = describe "addTakeOver" do

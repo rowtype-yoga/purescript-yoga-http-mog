@@ -1,4 +1,4 @@
-module Yoga.Go.HTTP.Om.Route.ParseQueryParams
+module Yoga.HTTP.Mog.Route.ParseQueryParams
   ( class ParseQueryParamsFromObject
   , parseQueryParamsFromObject
   , class ParseQueryParamsFromObjectRL
@@ -20,7 +20,7 @@ import Prim.RowList (RowList)
 import Prim.RowList as RL
 import Record as Record
 import Type.Proxy (Proxy(..))
-import Yoga.Go.HTTP.Om.Route.ReadsFields (class ReadsFields, class ReadsFieldsRL)
+import Yoga.HTTP.Mog.Route.ReadsFields (class ReadsFields, class ReadsFieldsRL)
 import Unsafe.Coerce (unsafeCoerce)
 import Yoga.HTTP.API.Path (class ParseParam, parseParam)
 import Yoga.JSON (read)

@@ -1,4 +1,4 @@
--- | purescript-go's security packages in `Mog`, the Om of yoga-go-http-om's handlers. Failures a
+-- | purescript-go's security packages in `Mog`, the Om of yoga-http-mog's handlers. Failures a
 -- | caller may want to handle are labels in the error row, which `handleErrors` takes apart or which
 -- | propagate to the route, where a bearer route answers them with 401:
 -- |
@@ -11,7 +11,7 @@
 -- | `goContext` in the reader context, so that they stop when the request does.
 -- |
 -- | DRAFT API: the names and types here are still being designed.
-module Yoga.Go.HTTP.Om.Security
+module Yoga.HTTP.Mog.Security
   ( verifyPassword
   , hashPassword
   , signJWT

@@ -1,4 +1,4 @@
-module Test.Yoga.Go.HTTP.TelemetrySpec where
+module Test.Yoga.HTTP.Mog.TelemetrySpec where
 
 import Prelude
 
@@ -22,11 +22,11 @@ import Go.OTel.Propagation (injectHeadersIn)
 import Go.OTel.Trace (SpanName(..), withSpan, withSpanIn)
 import Test.Spec (Spec, describe, it)
 import Test.Spec.Assertions (shouldEqual)
-import Yoga.Go.HTTP.Om.API (registerAPI)
-import Yoga.Go.HTTP.Om.Middleware (useMiddleware)
-import Yoga.Go.HTTP.Om.Route (GET, Handler, Route, handle, respond)
-import Yoga.Go.HTTP.Om.Server (Host(..), Port(..), closeAff, createServer, defaultServerOptions, listenAff)
-import Yoga.Go.HTTP.Om.Telemetry (tracing)
+import Yoga.HTTP.Mog.API (registerAPI)
+import Yoga.HTTP.Mog.Middleware (useMiddleware)
+import Yoga.HTTP.Mog.Route (GET, Handler, Route, handle, respond)
+import Yoga.HTTP.Mog.Server (Host(..), Port(..), closeAff, createServer, defaultServerOptions, listenAff)
+import Yoga.HTTP.Mog.Telemetry (tracing)
 import Yoga.HTTP.API.Path (type (/), type (:))
 import Yoga.Om (ask)
 
@@ -46,7 +46,7 @@ installed :: { spans :: MemorySpans, metrics :: MemoryMetrics }
 installed = unsafePerformEffect do
   spans <- un IO Memory.spans
   metrics <- un IO Memory.metrics
-  un IO (setup { service: "yoga-go-http-om-specs", sampler: AlwaysOn, spans: [ synced (Memory.spanExporter spans) ], metrics: [ Memory.metricReader metrics ] } {})
+  un IO (setup { service: "yoga-http-mog-specs", sampler: AlwaysOn, spans: [ synced (Memory.spanExporter spans) ], metrics: [ Memory.metricReader metrics ] } {})
     >>= either (throw <<< show) (const (pure { spans, metrics }))
 
 found :: String -> Array FinishedSpan -> IO FinishedSpan
@@ -55,7 +55,7 @@ found name spans = case Array.find (\span -> Memory.name span == SpanName name) 
   Nothing -> throwIO (error ("no span " <> name))
 
 spec :: Spec Unit
-spec = describe "Yoga.Go.HTTP.Om.Telemetry" do
+spec = describe "Yoga.HTTP.Mog.Telemetry" do
   it "traces a request from the caller's span through the route into the handler's spans" do
     withTracedServer \baseURL -> toAff do
       answer <- withSpanIn background "client" {} \context ->

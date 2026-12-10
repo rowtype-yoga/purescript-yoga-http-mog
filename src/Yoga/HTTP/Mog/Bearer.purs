@@ -15,7 +15,7 @@
 -- | ```
 -- |
 -- | DRAFT API: the names and types here are still being designed.
-module Yoga.Go.HTTP.Om.Bearer
+module Yoga.HTTP.Mog.Bearer
   ( authenticated
   , requireRole
   , bearerToken
@@ -36,8 +36,8 @@ import Prim.Row (class Lacks, class Nub, class Union)
 import Record as Record
 import Type.Proxy (Proxy(..))
 import Unsafe.Coerce (unsafeCoerce)
-import Yoga.Go.HTTP.Om.Route.Handler (Handler(..))
-import Yoga.Go.HTTP.Om.Server (ReplyBody(..), RequestHandle, requestHeader, sendingIO)
+import Yoga.HTTP.Mog.Route.Handler (Handler(..))
+import Yoga.HTTP.Mog.Server (ReplyBody(..), RequestHandle, requestHeader, sendingIO)
 import Yoga.JSON (class ReadForeign, writeJSON)
 
 -- | The token of an `Authorization: Bearer …` header.

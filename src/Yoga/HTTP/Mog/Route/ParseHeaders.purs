@@ -1,4 +1,4 @@
-module Yoga.Go.HTTP.Om.Route.ParseHeaders
+module Yoga.HTTP.Mog.Route.ParseHeaders
   ( class ParseHeaders
   , parseHeaders
   , class ParseHeadersRL
@@ -18,7 +18,7 @@ import Prim.RowList (class RowToList, RowList)
 import Prim.RowList as RL
 import Record as Record
 import Type.Proxy (Proxy(..))
-import Yoga.Go.HTTP.Om.Route.ReadsFields (class ReadsFields, class ReadsFieldsRL)
+import Yoga.HTTP.Mog.Route.ReadsFields (class ReadsFields, class ReadsFieldsRL)
 import Yoga.HTTP.API.Route.HeaderError (HeaderError(..))
 import Yoga.HTTP.API.Route.HeaderValue (class HeaderValue, parseHeader)
 

@@ -5,8 +5,8 @@ import Prelude
 import Effect (Effect)
 import Effect.Class.Console (log)
 import Go.IO (launchIO_)
-import Yoga.Go.HTTP.Om (Handler, Host(..), Port(..), createServer, defaultServerOptions, handle, listen, registerAPI, reject, respond)
-import Yoga.Go.HTTP.Om.Route (GET, Route)
+import Yoga.HTTP.Mog (Handler, Host(..), Port(..), createServer, defaultServerOptions, handle, listen, registerAPI, reject, respond)
+import Yoga.HTTP.Mog.Route (GET, Route)
 import Yoga.HTTP.API.Path (type (/), type (:))
 import Yoga.Om (ask)
 

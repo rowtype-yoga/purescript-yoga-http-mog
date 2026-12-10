@@ -1,4 +1,4 @@
-module Yoga.Go.HTTP.Om.Route.Handler
+module Yoga.HTTP.Mog.Route.Handler
   ( handle
   , handleAff
   , Handler(..)
@@ -40,13 +40,13 @@ import Type.Proxy (Proxy(..))
 import Yoga.HTTP.API.Route.Response (Response(..))
 import Yoga.HTTP.API.Route.StatusCode (class StatusCodeToLabel)
 import Record as Record
-import Yoga.Go.HTTP.Om.Route.HandleResponse (class HandleResponse)
-import Yoga.Go.HTTP.Om.Route.HandleRoute (RouteRunner, class RouteShape, routeRunner)
-import Yoga.Go.HTTP.Om.Route.ParseBody (class ParseBody)
-import Yoga.Go.HTTP.Om.Route.ParseCookies (class ParseCookies)
-import Yoga.Go.HTTP.Om.Route.ParseHeaders (class ParseHeaders)
-import Yoga.Go.HTTP.Om.Route.ParsePathParams (class ParsePathParams)
-import Yoga.Go.HTTP.Om.Route.ParseQueryParams (class ParseQueryParamsFromObject)
+import Yoga.HTTP.Mog.Route.HandleResponse (class HandleResponse)
+import Yoga.HTTP.Mog.Route.HandleRoute (RouteRunner, class RouteShape, routeRunner)
+import Yoga.HTTP.Mog.Route.ParseBody (class ParseBody)
+import Yoga.HTTP.Mog.Route.ParseCookies (class ParseCookies)
+import Yoga.HTTP.Mog.Route.ParseHeaders (class ParseHeaders)
+import Yoga.HTTP.Mog.Route.ParsePathParams (class ParsePathParams)
+import Yoga.HTTP.Mog.Route.ParseQueryParams (class ParseQueryParamsFromObject)
 import Yoga.HTTP.API.Path (class PathPattern)
 import Yoga.HTTP.API.Route.Handler (class DefaultRequestFields, class EncodingBody, class SegmentPathParams, class SegmentQueryParams)
 import Yoga.HTTP.API.Route.RenderMethod (class RenderMethod)
@@ -54,7 +54,7 @@ import Yoga.HTTP.API.Route.Route (Route, class ConvertResponseVariant)
 import Yoga.HTTP.API.Route.RouteHandler (class RouteCookies, class RouteHandler)
 import Yoga.Om (Om, handleErrors', runOm)
 import Go.IO (throwIO)
-import Yoga.Go.HTTP.Om.Server (sendingAff, sendingIO)
+import Yoga.HTTP.Mog.Server (sendingAff, sendingIO)
 import Mog (Mog, runMog)
 
 -- | Convert either a status code (Int) or label (Symbol) to a label (Symbol).

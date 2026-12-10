@@ -10,7 +10,7 @@ IRIS="${IRIS:-iris}"
 OUT="$HERE/out"
 mkdir -p "$OUT"
 {
-  echo "module example.com/yoga-go-http-om-test"
+  echo "module example.com/yoga-http-mog-test"
   echo
   echo "go 1.27.0"
   echo
@@ -20,7 +20,7 @@ mkdir -p "$OUT"
     echo "replace github.com/i-am-the-slime/iris-go => $IRIS_GO"
   fi
 } >"$OUT/go.mod"
-(cd "$HERE" && "$IRIS" go -p yoga-go-http-om --entry Test.Main.main "$OUT")
+(cd "$HERE" && "$IRIS" go -p yoga-http-mog --entry Test.Main.main "$OUT")
 (cd "$OUT" && go mod tidy && go build -buildvcs=false -o spec-runner .)
 "$OUT/spec-runner"
 (cd "$OUT" && go build -buildvcs=false -race -o spec-race .)

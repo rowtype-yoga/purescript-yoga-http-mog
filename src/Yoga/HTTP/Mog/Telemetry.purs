@@ -1,4 +1,4 @@
--- | OpenTelemetry for a yoga-go-http-om server: a span per request that continues the caller's
+-- | OpenTelemetry for a yoga-http-mog server: a span per request that continues the caller's
 -- | trace, the request duration histogram, and a request id. DRAFT: the API is still being
 -- | designed.
 -- |
@@ -9,7 +9,7 @@
 -- | The span is named by the method and the route, `GET /users/:id`, and carries OpenTelemetry's
 -- | HTTP attributes. Handlers run inside it: their `withSpan`s are its children, as the span is in
 -- | their context's `goContext`. A 5xx marks it failed.
-module Yoga.Go.HTTP.Om.Telemetry
+module Yoga.HTTP.Mog.Telemetry
   ( tracing
   , requestDuration
   ) where
@@ -27,8 +27,8 @@ import Go.Net.HTTP (Method(..), Path(..), Status(..))
 import Go.OTel.Metric (Histogram, histogram, recordIn, withBuckets, withUnit)
 import Go.OTel.Propagation (extract)
 import Go.OTel.Trace (SpanName(..), SpanStatus(..), setAttributesOn, setNameOn, setStatusOn, spanOf, traceId, withSpanIn)
-import Yoga.Go.HTTP.Om.Middleware (Middleware(..))
-import Yoga.Go.HTTP.Om.Server (RequestHandle, RoutePattern(..), requestContext, requestHeader, requestHeaders, requestMethod, requestPath, requestRoute, responseStatus, setRequestContext, setResponseHeader)
+import Yoga.HTTP.Mog.Middleware (Middleware(..))
+import Yoga.HTTP.Mog.Server (RequestHandle, RoutePattern(..), requestContext, requestHeader, requestHeaders, requestMethod, requestPath, requestRoute, responseStatus, setRequestContext, setResponseHeader)
 
 -- | OpenTelemetry's `http.server.request.duration`, in seconds.
 requestDuration :: Histogram ("http.request.method" :: Method, "http.route" :: Maybe RoutePattern, "http.response.status_code" :: Status)

@@ -1,4 +1,4 @@
-module Yoga.Go.HTTP.Om.Route.ParseBody
+module Yoga.HTTP.Mog.Route.ParseBody
   ( class ParseBody
   , parseBody
   , requestBodyKind
@@ -10,8 +10,8 @@ import Data.Bifunctor (lmap)
 import Data.Either (Either(..))
 import Foreign (Foreign)
 import Type.Proxy (Proxy)
-import Yoga.Go.HTTP.Om.Route.InvalidField (InvalidField, invalidFields)
-import Yoga.Go.HTTP.Om.Server (BodyKind(..))
+import Yoga.HTTP.Mog.Route.InvalidField (InvalidField, invalidFields)
+import Yoga.HTTP.Mog.Server (BodyKind(..))
 import Yoga.HTTP.API.Route.Encoding (JSON, FormData, NoBody, PlainText)
 import Yoga.JSON (class ReadForeign, read, readJSON)
 

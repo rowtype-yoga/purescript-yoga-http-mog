@@ -1,4 +1,4 @@
-module Yoga.Go.HTTP.Om.Route.ReadsFields
+module Yoga.HTTP.Mog.Route.ReadsFields
   ( class ReadsFields
   , readsFieldsOf
   , readsFields

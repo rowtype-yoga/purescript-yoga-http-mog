@@ -1,5 +1,5 @@
 package:
-  name: yoga-go-http-om
+  name: yoga-http-mog
   dependencies:
     - mog: "*"
     - aff: ">=8.0.1 <9.0.0"
@@ -51,7 +51,7 @@ package:
     license: MIT
     location:
       githubOwner: rowtype-yoga
-      githubRepo: purescript-yoga-go-http-om
+      githubRepo: purescript-yoga-http-mog
 workspace:
   extraPackages:
     mog:

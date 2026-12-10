@@ -1,6 +1,6 @@
 -- | Code that runs around routes: count or log requests, check credentials and answer before the
 -- | route does, add headers to every response, time the route.
-module Yoga.Go.HTTP.Om.Middleware
+module Yoga.HTTP.Mog.Middleware
   ( Middleware(..)
   , withMiddleware
   , useMiddleware
@@ -22,8 +22,8 @@ import Prim.Row as Row
 import Prim.RowList as RL
 import Record as Record
 import Type.Proxy (Proxy(..))
-import Yoga.Go.HTTP.Om.Route.Handler (Handler(..))
-import Yoga.Go.HTTP.Om.Server (Reply, ReplyBody(..), RequestHandle, Server, aroundEveryRequest, aroundServing, sendingIO)
+import Yoga.HTTP.Mog.Route.Handler (Handler(..))
+import Yoga.HTTP.Mog.Server (Reply, ReplyBody(..), RequestHandle, Server, aroundEveryRequest, aroundServing, sendingIO)
 import Yoga.JSON (class WriteForeign, writeJSON)
 
 -- | Gets the request and `serve`, which runs the route and returns once it has answered. Not

@@ -1,4 +1,4 @@
-module Test.Yoga.Go.HTTP.OmSpec where
+module Test.Yoga.HTTP.Mog.MogSpec where
 
 import Prelude
 
@@ -23,14 +23,14 @@ import Go.Net.HTTP (ClientResponse, Header, HeaderName(..), HeaderValue(..), Met
 import Go.Net.HTTP as HTTP
 import Test.Spec (Spec, around, describe, it)
 import Test.Spec.Assertions (shouldEqual, shouldSatisfy)
-import Yoga.Go.HTTP.Om.API (registerAPI, registerAPIWith)
+import Yoga.HTTP.Mog.API (registerAPI, registerAPIWith)
 import Data.Tuple.Nested ((/\))
 import Go.IO (IO, threadDelay, throwIO, toAff)
 import Go.IO.IORef (IORef, atomicModifyIORef', newIORef, readIORef)
-import Yoga.Go.HTTP.Om.Middleware (Middleware(..), answerJSON, useMiddleware, withMiddleware)
-import Yoga.Go.HTTP.Om.Route (GET, POST, Handler, Route, handle, handleAff, reject, respond, respondNoContent, respondWith)
+import Yoga.HTTP.Mog.Middleware (Middleware(..), answerJSON, useMiddleware, withMiddleware)
+import Yoga.HTTP.Mog.Route (GET, POST, Handler, Route, handle, handleAff, reject, respond, respondNoContent, respondWith)
 import Mog (liftIO)
-import Yoga.Go.HTTP.Om.Server (BodyKind(..), BodyLimit(..), Host(..), Port(..), RequestData, RequestHandle, Server, addRoute, closeAff, createServer, defaultServerOptions, listenAff, requestCookies, requestData, requestHeader, requestMethod, requestPath, requestPathParams, responseStatus, sendResponse, setResponseHeader)
+import Yoga.HTTP.Mog.Server (BodyKind(..), BodyLimit(..), Host(..), Port(..), RequestData, RequestHandle, Server, addRoute, closeAff, createServer, defaultServerOptions, listenAff, requestCookies, requestData, requestHeader, requestMethod, requestPath, requestPathParams, responseStatus, sendResponse, setResponseHeader)
 import Yoga.HTTP.API.Path (Required, type (/), type (:), type (:?))
 import Yoga.HTTP.API.Route.Encoding (FormData, JSON, PlainText)
 import Yoga.Om (ask)

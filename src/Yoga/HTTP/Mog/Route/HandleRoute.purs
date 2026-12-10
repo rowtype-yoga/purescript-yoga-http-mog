@@ -1,4 +1,4 @@
-module Yoga.Go.HTTP.Om.Route.HandleRoute
+module Yoga.HTTP.Mog.Route.HandleRoute
   ( RouteRunner
   , class RouteShape
   , routeRunner
@@ -22,15 +22,15 @@ import Foreign.Object (Object)
 import Foreign.Object as Object
 import Prim.Row as Row
 import Type.Proxy (Proxy(..))
-import Yoga.Go.HTTP.Om.Route.HandleResponse (class HandleResponse, handleResponse)
-import Yoga.Go.HTTP.Om.Route.InvalidField (InvalidField)
-import Yoga.Go.HTTP.Om.Route.ParseBody (class ParseBody, parseBody, requestBodyKind)
-import Yoga.Go.HTTP.Om.Route.ParseCookies (class ParseCookies, parseCookies)
-import Yoga.Go.HTTP.Om.Route.ParseHeaders (class ParseHeaders, parseHeaders)
-import Yoga.Go.HTTP.Om.Route.ParsePathParams (class ParsePathParams, parsePathParams)
-import Yoga.Go.HTTP.Om.Route.ParseQueryParams (class ParseQueryParamsFromObject, parseQueryParamsFromObject)
-import Yoga.Go.HTTP.Om.Route.ReadsFields (class ReadsFields, readsFields)
-import Yoga.Go.HTTP.Om.Server (BodyKind, Reply, ReplyBody(..), RequestHandle, Sending, Serving, requestBody, requestBodyPresent, requestCookies, requestHeaders, requestPathParams, requestQuery, requestContext)
+import Yoga.HTTP.Mog.Route.HandleResponse (class HandleResponse, handleResponse)
+import Yoga.HTTP.Mog.Route.InvalidField (InvalidField)
+import Yoga.HTTP.Mog.Route.ParseBody (class ParseBody, parseBody, requestBodyKind)
+import Yoga.HTTP.Mog.Route.ParseCookies (class ParseCookies, parseCookies)
+import Yoga.HTTP.Mog.Route.ParseHeaders (class ParseHeaders, parseHeaders)
+import Yoga.HTTP.Mog.Route.ParsePathParams (class ParsePathParams, parsePathParams)
+import Yoga.HTTP.Mog.Route.ParseQueryParams (class ParseQueryParamsFromObject, parseQueryParamsFromObject)
+import Yoga.HTTP.Mog.Route.ReadsFields (class ReadsFields, readsFields)
+import Yoga.HTTP.Mog.Server (BodyKind, Reply, ReplyBody(..), RequestHandle, Sending, Serving, requestBody, requestBodyPresent, requestCookies, requestHeaders, requestPathParams, requestQuery, requestContext)
 import Yoga.HTTP.API.Path (class PathPattern, pathPattern)
 import Yoga.HTTP.API.Route.Handler (Request, class DefaultRequestFields, class EncodingBody, class SegmentPathParams, class SegmentQueryParams)
 import Yoga.HTTP.API.Route.RenderMethod (class RenderMethod, renderMethod)

@@ -1,4 +1,4 @@
-module Test.Yoga.Go.HTTP.BearerSpec (spec) where
+module Test.Yoga.HTTP.Mog.BearerSpec (spec) where
 
 import Prelude
 
@@ -21,11 +21,11 @@ import Go.Net.HTTP (HeaderName(..), HeaderValue(..), Method(..), URL(..))
 import Go.Net.HTTP as HTTP
 import Test.Spec (Spec, describe, it)
 import Test.Spec.Assertions (shouldEqual)
-import Yoga.Go.HTTP.Om.API (registerAPI)
-import Yoga.Go.HTTP.Om.Bearer (authenticated, requireRole)
-import Yoga.Go.HTTP.Om.Route (GET, Handler, Route, handle, respond)
-import Yoga.Go.HTTP.Om.Security as Security
-import Yoga.Go.HTTP.Om.Server (Host(..), Port(..), closeAff, createServer, defaultServerOptions, listenAff)
+import Yoga.HTTP.Mog.API (registerAPI)
+import Yoga.HTTP.Mog.Bearer (authenticated, requireRole)
+import Yoga.HTTP.Mog.Route (GET, Handler, Route, handle, respond)
+import Yoga.HTTP.Mog.Security as Security
+import Yoga.HTTP.Mog.Server (Host(..), Port(..), closeAff, createServer, defaultServerOptions, listenAff)
 import Mog (runMog)
 import Yoga.Om (ask)
 
@@ -46,7 +46,7 @@ admin :: Handler AdminRoute (auth :: Verified Claims)
 admin = handle (respond @"ok" "welcome")
 
 spec :: Spec Unit
-spec = describe "Yoga.Go.HTTP.Om.Bearer" do
+spec = describe "Yoga.HTTP.Mog.Bearer" do
   let secret = hmacKey (Bytes.fromString "a secret of at least thirty-two bytes!")
   let verifier = keys [ HS256Key Nothing secret ]
   let serve test = bracket start (closeAff <<< _.server) test

@@ -1,4 +1,4 @@
-module Yoga.Go.HTTP.Om.Server.Layer
+module Yoga.HTTP.Mog.Server.Layer
   ( ServerL
   , BoundAddressL
   , serverLayer
@@ -9,7 +9,7 @@ import Prelude
 
 import Effect.Aff.Class (liftAff)
 import Effect.Class (liftEffect)
-import Yoga.Go.HTTP.Om.Server (BoundAddress, ListenOptions, Server, ServerOptions, closeAff, createServer, listenAff)
+import Yoga.HTTP.Mog.Server (BoundAddress, ListenOptions, Server, ServerOptions, closeAff, createServer, listenAff)
 import Yoga.Om (ask)
 import Yoga.Om.Layer (OmLayer, Scope, makeLayer, makeScopedLayer)
 

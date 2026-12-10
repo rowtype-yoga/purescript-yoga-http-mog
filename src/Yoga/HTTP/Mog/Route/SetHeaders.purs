@@ -1,4 +1,4 @@
-module Yoga.Go.HTTP.Om.Route.SetHeaders
+module Yoga.HTTP.Mog.Route.SetHeaders
   ( class SetHeaders
   , setHeaders
   , class SetHeadersRL

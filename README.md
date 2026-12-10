@@ -1,4 +1,4 @@
-# purescript-yoga-go-http-om
+# purescript-yoga-http-mog
 
 Typed `yoga-http-api` routes, served by Go's `net/http`. Compile with [googoo](https://github.com/i-am-the-slime/iris-go-backend)
 (`brew install spago i-am-the-slime/tap/googoo`)
@@ -16,8 +16,8 @@ It's not on the registry yet, so add it and [purescript-go](https://github.com/i
 ```yaml
 workspace:
   extraPackages:
-    yoga-go-http-om:
-      git: https://github.com/rowtype-yoga/purescript-yoga-go-http-om.git
+    yoga-http-mog:
+      git: https://github.com/rowtype-yoga/purescript-yoga-http-mog.git
       ref: v0.4.1
     go-io:
       git: https://github.com/i-am-the-slime/purescript-go.git
@@ -37,8 +37,8 @@ import Prelude
 import Effect (Effect)
 import Effect.Class.Console (log)
 import Go.IO (launchIO_)
-import Yoga.Go.HTTP.Om (Handler, Host(..), Port(..), createServer, defaultServerOptions, handle, listen, registerAPI, reject, respond)
-import Yoga.Go.HTTP.Om.Route (GET, Route)
+import Yoga.HTTP.Mog (Handler, Host(..), Port(..), createServer, defaultServerOptions, handle, listen, registerAPI, reject, respond)
+import Yoga.HTTP.Mog.Route (GET, Route)
 import Yoga.HTTP.API.Path (type (/), type (:))
 import Yoga.Om (ask)
 
@@ -114,7 +114,7 @@ group you register with it.
 
 ```purescript
 import Go.IO.IORef (IORef, atomicModifyIORef')
-import Yoga.Go.HTTP.Om (Middleware(..), answerJSON, requestHeader, setResponseHeader, withMiddleware)
+import Yoga.HTTP.Mog (Middleware(..), answerJSON, requestHeader, setResponseHeader, withMiddleware)
 
 poweredBy :: Middleware
 poweredBy = Middleware \request serve -> do

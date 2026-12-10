@@ -1,4 +1,4 @@
-module Yoga.Go.HTTP.Om.Route.InvalidField
+module Yoga.HTTP.Mog.Route.InvalidField
   ( InvalidField
   , invalidFields
   ) where

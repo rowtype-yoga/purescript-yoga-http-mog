@@ -1,4 +1,4 @@
-module Yoga.Go.HTTP.Om.Route.ParsePathParams
+module Yoga.HTTP.Mog.Route.ParsePathParams
   ( class ParsePathParams
   , parsePathParams
   , class ParsePathParamsRL
@@ -17,7 +17,7 @@ import Prim.RowList (class RowToList, RowList)
 import Prim.RowList as RL
 import Record as Record
 import Type.Proxy (Proxy(..))
-import Yoga.Go.HTTP.Om.Route.ReadsFields (class ReadsFields, class ReadsFieldsRL)
+import Yoga.HTTP.Mog.Route.ReadsFields (class ReadsFields, class ReadsFieldsRL)
 import Yoga.HTTP.API.Path (class ParseParam, parseParam)
 
 class ReadsFields params <= ParsePathParams (params :: Row Type) where

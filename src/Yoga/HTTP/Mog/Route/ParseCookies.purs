@@ -1,4 +1,4 @@
-module Yoga.Go.HTTP.Om.Route.ParseCookies
+module Yoga.HTTP.Mog.Route.ParseCookies
   ( CookieError(..)
   , class ParseCookies
   , parseCookies
@@ -19,7 +19,7 @@ import Prim.RowList (class RowToList, RowList)
 import Prim.RowList as RL
 import Record as Record
 import Type.Proxy (Proxy(..))
-import Yoga.Go.HTTP.Om.Route.ReadsFields (class ReadsFields, class ReadsFieldsRL)
+import Yoga.HTTP.Mog.Route.ReadsFields (class ReadsFields, class ReadsFieldsRL)
 import Yoga.HTTP.API.Route.HeaderValue (class HeaderValue, parseHeader)
 
 data CookieError

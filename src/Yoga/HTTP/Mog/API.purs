@@ -1,4 +1,4 @@
-module Yoga.Go.HTTP.Om.API
+module Yoga.HTTP.Mog.API
   ( registerAPI
   , registerAPIWith
   , registerAPILayer
@@ -47,9 +47,9 @@ import Record.Builder as Builder
 import Type.Equality (class TypeEquals, to)
 import Type.Function (type ($))
 import Type.Proxy (Proxy(..))
-import Yoga.Go.HTTP.Om.Route.Handler (Handler(..))
-import Yoga.Go.HTTP.Om.Route.HandleRoute (RouteRunner)
-import Yoga.Go.HTTP.Om.Server (Server, addServing)
+import Yoga.HTTP.Mog.Route.Handler (Handler(..))
+import Yoga.HTTP.Mog.Route.HandleRoute (RouteRunner)
+import Yoga.HTTP.Mog.Server (Server, addServing)
 import Yoga.HTTP.API.Route.RouteHandler (class ApiRecord)
 import Yoga.Om.Layer (OmLayer, makeLayer)
 
