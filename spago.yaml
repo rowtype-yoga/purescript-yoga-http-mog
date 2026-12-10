@@ -11,6 +11,7 @@ package:
     - foldable-traversable: ">=6.0.1 <7.0.0"
     - foreign: ">=7.0.1 <8.0.0"
     - foreign-object: ">=4.1.1 <5.0.0"
+    - go-http: "*"
     - go-io: "*"
     - maybe: ">=6.0.1 <7.0.0"
     - newtype: ">=5.0.1 <6.0.0"
@@ -36,6 +37,7 @@ package:
       - go-http
       - go-io
       - go-os
+      - go-websocket
   publish:
     version: 0.1.2
     license: MIT
@@ -46,17 +48,21 @@ workspace:
   extraPackages:
     go-bytes:
       git: https://github.com/i-am-the-slime/purescript-go.git
-      ref: v0.3.0
+      ref: v0.9.0
       subdir: packages/go-bytes
     go-http:
       git: https://github.com/i-am-the-slime/purescript-go.git
-      ref: v0.3.0
+      ref: v0.9.0
       subdir: packages/go-http
     go-io:
       git: https://github.com/i-am-the-slime/purescript-go.git
-      ref: v0.3.0
+      ref: v0.9.0
       subdir: packages/go-io
     go-os:
       git: https://github.com/i-am-the-slime/purescript-go.git
-      ref: v0.3.0
+      ref: v0.9.0
       subdir: packages/go-os
+    go-websocket:
+      git: https://github.com/i-am-the-slime/purescript-go.git
+      ref: v0.9.0
+      subdir: packages/go-websocket

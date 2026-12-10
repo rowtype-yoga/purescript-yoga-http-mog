@@ -17,6 +17,7 @@ module Yoga.Go.HTTP.Om.Server
   , createServer
   , addRoute
   , addRouteAff
+  , addTakeOver
   , addServing
   , sendingAff
   , sendingIO
@@ -62,6 +63,7 @@ import Foreign.Object as Object
 import Go.IO (catch, throwIO)
 import Go.IO.Internal (IO(..))
 import Go.IO.MVar (newEmptyMVar, putMVar, takeMVar)
+import Go.Net.HTTP (TakeOver)
 import Yoga.JSON (unsafeStringify)
 
 -- | The route table and, once listening, the Go `http.Server`.
@@ -143,13 +145,11 @@ bodyKindName = case _ of
 
 -- | Create an unbound server. Register every route before `listen`.
 createServer :: ServerOptions -> Effect Server
-createServer options = pure
-  ( createServerImpl
-      (un BodyLimit options.maxBodyBytes)
-      (un Milliseconds options.headersTimeoutMilliseconds)
-      (un Milliseconds options.requestTimeoutMilliseconds)
-      (un Milliseconds options.keepAliveTimeoutMilliseconds)
-  )
+createServer options = createServerImpl
+  (un BodyLimit options.maxBodyBytes)
+  (un Milliseconds options.headersTimeoutMilliseconds)
+  (un Milliseconds options.requestTimeoutMilliseconds)
+  (un Milliseconds options.keepAliveTimeoutMilliseconds)
 
 -- | Register a low-level route. Typed API users normally call `registerAPI`. A handler that fails
 -- | answers 500, as does one that finishes without a response.
@@ -158,6 +158,14 @@ addRoute method path bodyKind handler = addServing method path bodyKind (sending
 
 addRouteAff :: String -> String -> BodyKind -> (RequestHandle -> Aff Unit) -> Server -> Effect Unit
 addRouteAff method path bodyKind handler = addServing method path bodyKind (sendingAff.serving handler)
+
+-- | Register a route that a Go function answers itself, such as `Go.Net.WebSocket.upgrade`. It gets
+-- | the request's path parameters, query, headers and cookies first, say to check who is asking,
+-- | and its context is done once the server closes, as `close` doesn't wait for a connection that
+-- | was taken over.
+addTakeOver :: String -> String -> (RequestData -> TakeOver) -> Server -> Effect Unit
+addTakeOver method path takeOver = addRoute method path NoRequestBody \request ->
+  IO (takeOverImpl (takeOver (requestData request)) request)
 
 addServing :: String -> String -> BodyKind -> Serving -> Server -> Effect Unit
 addServing method path bodyKind serving server = addRouteImpl method path (bodyKindName bodyKind) serving server
@@ -299,7 +307,7 @@ repeated names values = Object.fromFoldable (Array.zipWith entry names values)
     [ single ] -> name /\ unsafeToForeign single
     several -> name /\ unsafeToForeign several
 
-foreign import createServerImpl :: Int -> Number -> Number -> Number -> Server
+foreign import createServerImpl :: Int -> Number -> Number -> Number -> Effect Server
 foreign import addRouteImpl :: String -> String -> String -> (RequestHandle -> Effect Unit -> IO Unit) -> Server -> Effect Unit
 foreign import listenImpl :: forall r. (String -> r) -> (BoundAddress -> r) -> String -> Int -> Server -> Effect r
 foreign import closeImpl :: Server -> Effect Unit -> Effect Unit
@@ -375,3 +383,4 @@ aroundEveryRequest around = setAroundImpl (aroundServing around servingTheRoute)
 
 foreign import setAroundImpl :: Serving -> Server -> Effect Unit
 foreign import serveRouteImpl :: RequestHandle -> Effect Unit -> Effect Unit
+foreign import takeOverImpl :: TakeOver -> RequestHandle -> Effect Unit

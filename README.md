@@ -171,6 +171,28 @@ The catch: once `Aff` is in the program, PureScript runs one piece at a time, li
 Other requests still keep going while a handler waits, and a `Ref` behaves the way you're used to,
 but you're down to one core.
 
+## WebSockets
+
+`addTakeOver` gives a route to something that answers the request itself, such as
+[go-websocket](https://github.com/i-am-the-slime/purescript-go)'s `upgrade`. It gets the request's
+path parameters, query, headers and cookies first, say to check who's asking:
+
+```purescript
+main :: Effect Unit
+main = do
+  server <- createServer defaultServerOptions
+  addTakeOver "GET" "/rooms/:room" room server
+  launchIO_ (void (listen { host: Host "127.0.0.1", port: Port 8080 } server))
+
+room :: RequestData -> TakeOver
+room { pathParams } = WebSocket.upgrade WebSocket.defaultAcceptOptions \connection -> do
+  _ <- WebSocket.sendText connection ("welcome to " <> fromMaybe "nowhere" (Object.lookup "room" pathParams))
+  echo connection
+```
+
+`close` doesn't wait for a connection that was taken over. It closes WebSockets with `goingAway`
+instead, so a handler waiting in `receive` gets `Closed` and returns.
+
 ## How fast?
 
 About as fast as writing it by hand. I pointed [oha](https://github.com/hatoo/oha) at the example and
@@ -191,7 +213,7 @@ bench/bench.sh && bench/summarize.sh
 
 ## Not there yet
 
-- Multipart and raw byte bodies, streaming requests and responses, and WebSockets.
+- Multipart and raw byte bodies, and streaming requests and responses.
 - `registerAPILayer`, `serverLayer` and `listenLayer`: they compile, but `yoga-om-layer` doesn't have
   Go for its foreign imports yet. Use `registerAPIWith`.
 - Plain `mkHandler` functions: write handlers with `handle`.

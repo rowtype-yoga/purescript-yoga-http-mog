@@ -44,6 +44,10 @@ type server struct {
 	fresh          map[net.Conn]struct{}
 	closing        bool
 	around         atomic.Pointer[func(*handle) func(func())]
+	// stopping is done once CloseImpl starts, for requests TakeOverImpl handed over: Shutdown
+	// neither closes nor waits for a hijacked connection.
+	stopping context.Context
+	stop     context.CancelFunc
 }
 
 type route struct {
@@ -67,6 +71,7 @@ type segment struct {
 type handle struct {
 	writer        http.ResponseWriter
 	request       *http.Request
+	stopping      context.Context
 	route         *route
 	pathValues    []string
 	pathStore     [2]string
@@ -100,7 +105,10 @@ type pairs struct {
 const stackSegments = 8
 
 func CreateServerImpl(maxBodyBytes int, headersMilliseconds, requestMilliseconds, keepAliveMilliseconds float64) *server {
+	stopping, stop := context.WithCancel(context.Background())
 	return &server{
+		stopping:       stopping,
+		stop:           stop,
 		maxBodyBytes:   int64(maxBodyBytes),
 		headersTimeout: milliseconds(headersMilliseconds),
 		requestTimeout: milliseconds(requestMilliseconds),
@@ -156,6 +164,7 @@ func ListenImpl[R any](failed func(string) R, bound func(BoundAddress) R, host s
 func CloseImpl(s *server, finished func()) {
 	retire := eventloop.Hold()
 	go func() {
+		s.stop()
 		if s.http != nil {
 			s.closeFresh()
 			s.http.Shutdown(context.Background())
@@ -324,7 +333,7 @@ func SendFailureImpl(h *handle) {
 }
 
 func (s *server) ServeHTTP(writer http.ResponseWriter, request *http.Request) {
-	h := &handle{writer: writer, request: request}
+	h := &handle{writer: writer, request: request, stopping: s.stopping}
 	s.prepare(h)
 	if around := s.around.Load(); around != nil {
 		(*around)(h)(h.finish)
@@ -638,3 +647,13 @@ func SetResponseHeaderImpl(name string, value string, h *handle) {
 }
 
 func ResponseStatusImpl(h *handle) int { return h.status }
+
+// TakeOverImpl hands the request to a function that answers it itself, such as a WebSocket
+// upgrade, with a context that is done once the server is closing.
+func TakeOverImpl(takeOver func(http.ResponseWriter, *http.Request, context.Context), h *handle) {
+	if !h.sent.CompareAndSwap(false, true) {
+		return
+	}
+	h.status = http.StatusSwitchingProtocols
+	takeOver(h.writer, h.request, h.stopping)
+}

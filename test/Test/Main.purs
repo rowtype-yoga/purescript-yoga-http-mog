@@ -13,8 +13,9 @@ import Test.Spec.Reporter.Console (consoleReporter)
 import Test.Spec.Runner (defaultConfig, evalSpecT)
 import Test.Spec.Summary (successful)
 import Test.Yoga.Go.HTTP.OmSpec as OmSpec
+import Test.Yoga.Go.HTTP.WebSocketSpec as WebSocketSpec
 
 main :: Effect Unit
 main = launchAff_ do
-  results <- un Identity (evalSpecT (defaultConfig { exit = false }) [ consoleReporter ] OmSpec.spec)
+  results <- un Identity (evalSpecT (defaultConfig { exit = false }) [ consoleReporter ] (OmSpec.spec *> WebSocketSpec.spec))
   unless (successful results) (liftEffect (OS.exit (ExitCode 1)))
