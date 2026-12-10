@@ -26,7 +26,7 @@ import Yoga.Go.HTTP.Om.Bearer (authenticated, requireRole)
 import Yoga.Go.HTTP.Om.Route (GET, Handler, Route, handle, respond)
 import Yoga.Go.HTTP.Om.Security as Security
 import Yoga.Go.HTTP.Om.Server (Host(..), Port(..), closeAff, createServer, defaultServerOptions, listenAff)
-import Yoga.Go.HTTP.OmIO (runOmIO)
+import Mog (runMog)
 import Yoga.Om (ask)
 
 type Claims = { sub :: String, roles :: Array String }
@@ -86,9 +86,9 @@ spec = describe "Yoga.Go.HTTP.Om.Bearer" do
       allowed <- liftEffect (signJWT (hs256 secret) { audience: "api" } { sub: "u2", roles: [ "admin" ] }) >>= \t -> get base "/admin" [ t ]
       HTTP.status allowed `shouldEqual` HTTP.Status 200
 
-  it "throws wrongPassword in OmIO" do
+  it "throws wrongPassword in Mog" do
     hash <- liftEffect (hashPassword (Password "right"))
-    outcome <- toAff (runOmIO {} (Security.verifyPassword hash (Password "wrong")))
+    outcome <- toAff (runMog {} (Security.verifyPassword hash (Password "wrong")))
     describeOutcome outcome `shouldEqual` "wrongPassword"
   where
   describeOutcome :: forall a. Either (Variant (exception :: Error, wrongPassword :: Unit)) a -> String

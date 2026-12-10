@@ -1,4 +1,4 @@
--- | purescript-go's security packages in `OmIO`, the Om of yoga-go-http-om's handlers. Failures a
+-- | purescript-go's security packages in `Mog`, the Om of yoga-go-http-om's handlers. Failures a
 -- | caller may want to handle are labels in the error row, which `handleErrors` takes apart or which
 -- | propagate to the route, where a bearer route answers them with 401:
 -- |
@@ -41,16 +41,16 @@ import Go.OIDC (Issuer, Nonce, OIDCError(..), Provider, VerifiedIDToken)
 import Go.OIDC as OIDC
 import Control.Monad.Reader (asks)
 import Prim.Row (class Nub, class Union)
-import Yoga.Go.HTTP.OmIO (OmIO, liftIO)
+import Mog (Mog, liftIO)
 import Yoga.JSON (class ReadForeign, class WriteForeign)
 import Yoga.Om (throw)
 
-verifyPassword :: forall ctx err. PasswordHash -> Password -> OmIO ctx (wrongPassword :: Unit | err) Unit
+verifyPassword :: forall ctx err. PasswordHash -> Password -> Mog ctx (wrongPassword :: Unit | err) Unit
 verifyPassword hash password = liftEffect (Password.verifyPassword hash password) >>= case _ of
   Right _ -> pure unit
   Left _ -> throw { wrongPassword: unit }
 
-hashPassword :: forall ctx err. Password -> OmIO ctx err PasswordHash
+hashPassword :: forall ctx err. Password -> Mog ctx err PasswordHash
 hashPassword password = liftEffect (Password.hashPassword password)
 
 signJWT
@@ -62,7 +62,7 @@ signJWT
   => SigningKey
   -> { | options }
   -> { | claims }
-  -> OmIO ctx err Token
+  -> Mog ctx err Token
 signJWT key options claims = liftEffect (JWT.signJWT key options claims)
 
 type TokenErrors err =
@@ -84,7 +84,7 @@ verifyJWT
   => Keys
   -> { | options }
   -> Token
-  -> OmIO ctx (TokenErrors err) (Verified claims)
+  -> Mog ctx (TokenErrors err) (Verified claims)
 verifyJWT keys options token = liftIO (JWT.verifyJWT @claims keys options token) >>= case _ of
   Right verified -> pure verified
   Left problem -> case problem of
@@ -95,7 +95,7 @@ verifyJWT keys options token = liftIO (JWT.verifyJWT @claims keys options token)
     KeysUnavailable why -> liftEffect (Exception.throw ("verifyJWT: the keys are unavailable: " <> why))
     other -> throw { invalidToken: show other }
 
-goContext :: forall r err. OmIO { goContext :: Ref Context | r } err Context
+goContext :: forall r err. Mog { goContext :: Ref Context | r } err Context
 goContext = asks _.goContext >>= (liftEffect <<< Ref.read)
 
 exchange
@@ -103,7 +103,7 @@ exchange
    . Client
   -> AuthorizationCode
   -> PKCEVerifier
-  -> OmIO { goContext :: Ref Context | r } (oauthError :: OAuthError | err) Tokens
+  -> Mog { goContext :: Ref Context | r } (oauthError :: OAuthError | err) Tokens
 exchange client code verifier = do
   context <- goContext
   liftIO (OAuth2.exchange context client code verifier) >>= case _ of
@@ -114,7 +114,7 @@ refresh
   :: forall r err
    . Client
   -> RefreshToken
-  -> OmIO { goContext :: Ref Context | r } (oauthError :: OAuthError | err) Tokens
+  -> Mog { goContext :: Ref Context | r } (oauthError :: OAuthError | err) Tokens
 refresh client token = do
   context <- goContext
   liftIO (OAuth2.refresh context client token) >>= case _ of
@@ -122,7 +122,7 @@ refresh client token = do
     Left problem -> throw { oauthError: problem }
 
 -- | Discovers the provider. One that can't be reached is an outage, so it throws.
-discover :: forall r err. Issuer -> OmIO { goContext :: Ref Context | r } err Provider
+discover :: forall r err. Issuer -> Mog { goContext :: Ref Context | r } err Provider
 discover issuer = do
   context <- goContext
   liftIO (OIDC.discover context issuer) >>= case _ of
@@ -136,7 +136,7 @@ verifyIDToken
   -> ClientId
   -> Maybe Nonce
   -> IDToken
-  -> OmIO { goContext :: Ref Context | r } (invalidIDToken :: String | err) (VerifiedIDToken claims)
+  -> Mog { goContext :: Ref Context | r } (invalidIDToken :: String | err) (VerifiedIDToken claims)
 verifyIDToken provider clientId nonce token = do
   context <- goContext
   liftIO (OIDC.verifyIDToken @claims context provider clientId nonce token) >>= case _ of

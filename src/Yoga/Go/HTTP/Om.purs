@@ -6,7 +6,7 @@ module Yoga.Go.HTTP.Om
   , module Yoga.Go.HTTP.Om.Server.Layer
   , module Yoga.Go.HTTP.Om.Route
   , module Yoga.Go.HTTP.Om.API
-  , module Yoga.Go.HTTP.OmIO
+  , module Mog
   , module Yoga.Go.HTTP.Om.Middleware
   ) where
 
@@ -15,4 +15,4 @@ import Yoga.Go.HTTP.Om.Middleware (Middleware(..), answerJSON, aroundHandler, us
 import Yoga.Go.HTTP.Om.Route (Handler(..), handle, handleAff, mapReject, reject, rejectWith, respond, respondNoContent, respondNotModified, respondWith)
 import Yoga.Go.HTTP.Om.Server (BodyKind(..), BodyLimit(..), BoundAddress, Host(..), ListenOptions, Port(..), RequestData, RequestHandle, Server, ServerOptions, addRoute, addRouteAff, addTakeOver, close, closeAff, createServer, defaultServerOptions, listen, listenAff, requestData, requestHeader, requestMethod, requestPath, responseStatus, setResponseHeader, sendResponse, sendResponseAff, sendResponseWithoutBody, sendResponseWithoutBodyAff)
 import Yoga.Go.HTTP.Om.Server.Layer (BoundAddressL, ServerL, listenLayer, serverLayer)
-import Yoga.Go.HTTP.OmIO (OmIO, liftIO, runOmIO)
+import Mog (Mog, liftIO, runMog)

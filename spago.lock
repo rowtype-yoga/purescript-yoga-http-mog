@@ -57,6 +57,9 @@
               "maybe": ">=6.0.1 <7.0.0"
             },
             {
+              "mog": "*"
+            },
+            {
               "newtype": ">=5.0.1 <6.0.0"
             },
             {
@@ -214,6 +217,9 @@
         "git": "https://github.com/i-am-the-slime/purescript-go.git",
         "ref": "v0.12.0",
         "subdir": "packages/go-websocket"
+      },
+      "mog": {
+        "path": "/Users/mark/Developer/purescript-mog/packages/mog"
       }
     }
   },
@@ -975,6 +981,23 @@
         "prelude",
         "transformers",
         "tuples"
+      ]
+    },
+    "mog": {
+      "type": "local",
+      "path": "/Users/mark/Developer/purescript-mog/packages/mog",
+      "dependencies": [
+        "effect",
+        "either",
+        "exceptions",
+        "go-io",
+        "go-otel",
+        "parallel",
+        "prelude",
+        "refs",
+        "tailrec",
+        "transformers",
+        "variant"
       ]
     },
     "newtype": {

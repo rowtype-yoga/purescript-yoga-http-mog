@@ -55,7 +55,7 @@ import Yoga.HTTP.API.Route.RouteHandler (class RouteCookies, class RouteHandler)
 import Yoga.Om (Om, handleErrors', runOm)
 import Go.IO (throwIO)
 import Yoga.Go.HTTP.Om.Server (sendingAff, sendingIO)
-import Yoga.Go.HTTP.OmIO (OmIO, runOmIO)
+import Mog (Mog, runMog)
 
 -- | Convert either a status code (Int) or label (Symbol) to a label (Symbol).
 -- | This allows functions to accept both @404 and @"notFound" polymorphically.
@@ -293,7 +293,7 @@ mapReject f = handleErrors' \variant ->
 newtype Handler route (ctx :: Row Type) = Handler (Record ctx -> RouteRunner)
 
 
--- | Create a `Handler` from an `OmIO` computation.
+-- | Create a `Handler` from an `Mog` computation.
 -- |
 -- | The computation receives the request context
 -- | (path, query, headers, cookies, body) plus any extra dependencies via
@@ -362,7 +362,7 @@ handle
   => ParseBody fullEncoding body
   => ConvertResponseVariant userResp respVariant
   => HandleResponse respVariant
-  => OmIO
+  => Mog
        { path :: Record pathParams
        , query :: Record queryParams
        , headers :: Record reqHeaders
@@ -375,7 +375,7 @@ handle
        (Variant successRow)
   -> Handler route extraCtx
 handle om = Handler \deps -> routeRunner @route sendingIO \requestCtx ->
-  runOmIO (Record.merge requestCtx deps) om >>= either answer (pure <<< Variant.expand)
+  runMog (Record.merge requestCtx deps) om >>= either answer (pure <<< Variant.expand)
   where
   answer = Variant.on (Proxy :: Proxy "respondNow") (pure <<< Variant.expand)
     (Variant.on (Proxy :: Proxy "exception") throwIO (pure <<< Variant.expand))

@@ -1,6 +1,7 @@
 package:
   name: yoga-go-http-om
   dependencies:
+    - mog: "*"
     - aff: ">=8.0.1 <9.0.0"
     - arrays: ">=7.3.1 <8.0.0"
     - bifunctors: ">=6.1.1 <7.0.0"
@@ -53,6 +54,8 @@ package:
       githubRepo: purescript-yoga-go-http-om
 workspace:
   extraPackages:
+    mog:
+      path: /Users/mark/Developer/purescript-mog/packages/mog
     go-bytes:
       git: https://github.com/i-am-the-slime/purescript-go.git
       ref: v0.12.0
