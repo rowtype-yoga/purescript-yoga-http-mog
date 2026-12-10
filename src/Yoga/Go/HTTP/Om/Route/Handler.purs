@@ -21,6 +21,9 @@ module Yoga.Go.HTTP.Om.Route.Handler
 
 import Prelude
 
+import Effect.Ref (Ref)
+import Go.IO.Context (Context)
+
 import Control.Monad.Error.Class (class MonadThrow, throwError)
 import Data.Either (either)
 import Data.Symbol (class IsSymbol)
@@ -324,12 +327,14 @@ handle
   => Row.Lacks "headers" extraCtx
   => Row.Lacks "cookies" extraCtx
   => Row.Lacks "body" extraCtx
+  => Row.Lacks "goContext" extraCtx
   => Row.Union
        ( path :: Record pathParams
        , query :: Record queryParams
        , headers :: Record reqHeaders
        , cookies :: Record reqCookies
        , body :: body
+       , goContext :: Ref Context
        )
        extraCtx
        merged
@@ -339,6 +344,7 @@ handle
        , headers :: Record reqHeaders
        , cookies :: Record reqCookies
        , body :: body
+       , goContext :: Ref Context
        | extraCtx
        )
   => RouteShape route method segments partialRequest userResp
@@ -362,6 +368,7 @@ handle
        , headers :: Record reqHeaders
        , cookies :: Record reqCookies
        , body :: body
+       , goContext :: Ref Context
        | extraCtx
        }
        (respondNow :: Variant successRow | errorRow)
@@ -389,12 +396,14 @@ handleAff
   => Row.Lacks "headers" extraCtx
   => Row.Lacks "cookies" extraCtx
   => Row.Lacks "body" extraCtx
+  => Row.Lacks "goContext" extraCtx
   => Row.Union
        ( path :: Record pathParams
        , query :: Record queryParams
        , headers :: Record reqHeaders
        , cookies :: Record reqCookies
        , body :: body
+       , goContext :: Ref Context
        )
        extraCtx
        merged
@@ -404,6 +413,7 @@ handleAff
        , headers :: Record reqHeaders
        , cookies :: Record reqCookies
        , body :: body
+       , goContext :: Ref Context
        | extraCtx
        )
   => RouteShape route method segments partialRequest userResp
@@ -427,6 +437,7 @@ handleAff
        , headers :: Record reqHeaders
        , cookies :: Record reqCookies
        , body :: body
+       , goContext :: Ref Context
        | extraCtx
        }
        (respondNow :: Variant successRow | errorRow)

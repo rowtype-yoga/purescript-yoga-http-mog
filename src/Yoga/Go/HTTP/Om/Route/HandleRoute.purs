@@ -6,6 +6,12 @@ module Yoga.Go.HTTP.Om.Route.HandleRoute
 
 import Prelude
 
+import Effect.Class (class MonadEffect, liftEffect)
+import Effect.Ref (Ref)
+import Effect.Ref as Ref
+import Go.IO.Context (Context)
+import Record as Record
+
 import Data.Array as Array
 import Data.Array.NonEmpty as NEA
 import Data.Either (Either(..), blush)
@@ -24,7 +30,7 @@ import Yoga.Go.HTTP.Om.Route.ParseHeaders (class ParseHeaders, parseHeaders)
 import Yoga.Go.HTTP.Om.Route.ParsePathParams (class ParsePathParams, parsePathParams)
 import Yoga.Go.HTTP.Om.Route.ParseQueryParams (class ParseQueryParamsFromObject, parseQueryParamsFromObject)
 import Yoga.Go.HTTP.Om.Route.ReadsFields (class ReadsFields, readsFields)
-import Yoga.Go.HTTP.Om.Server (BodyKind, Reply, ReplyBody(..), RequestHandle, Sending, Serving, requestBody, requestBodyPresent, requestCookies, requestHeaders, requestPathParams, requestQuery)
+import Yoga.Go.HTTP.Om.Server (BodyKind, Reply, ReplyBody(..), RequestHandle, Sending, Serving, requestBody, requestBodyPresent, requestCookies, requestHeaders, requestPathParams, requestQuery, requestContext)
 import Yoga.HTTP.API.Path (class PathPattern, pathPattern)
 import Yoga.HTTP.API.Route.Handler (Request, class DefaultRequestFields, class EncodingBody, class SegmentPathParams, class SegmentQueryParams)
 import Yoga.HTTP.API.Route.RenderMethod (class RenderMethod, renderMethod)
@@ -51,7 +57,7 @@ else instance RouteShape (Route method segments (Record partialRequest) userResp
 routeRunner
   :: forall @route m method segments partialRequest o_ fullHeaders fullCookies fullEncoding userResp respVariant
        pathParams queryParams body
-   . Monad m
+   . MonadEffect m
   => RouteShape route method segments partialRequest userResp
   => Row.Union partialRequest o_ (headers :: Record fullHeaders, cookies :: Record fullCookies, body :: fullEncoding)
   => DefaultRequestFields partialRequest fullHeaders fullCookies fullEncoding
@@ -73,6 +79,7 @@ routeRunner
        , headers :: Record fullHeaders
        , cookies :: Record fullCookies
        , body :: body
+       , goContext :: Ref Context
        }
        -> m (Variant respVariant)
      )
@@ -88,7 +95,8 @@ routeRunner sending handler =
   run request = case decoded request of
     Left invalid -> sending.reply invalid request
     Right context -> do
-      result <- handler context
+      goContext <- liftEffect (requestContext request >>= Ref.new)
+      result <- handler (Record.insert (Proxy :: Proxy "goContext") goContext context)
       sending.reply (handleResponse (Proxy :: Proxy respVariant) result) request
 
   decoded request = do

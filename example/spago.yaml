@@ -7,4 +7,4 @@ package:
     - go-io: "*"
     - prelude: ">=6.0.3 <7.0.0"
     - yoga-go-http-om: "*"
-    - yoga-om: ">=1.5.2 <2.0.0"
+    - yoga-om: ">=1.5.2 <3.0.0"

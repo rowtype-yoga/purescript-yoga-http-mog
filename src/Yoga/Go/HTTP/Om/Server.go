@@ -657,3 +657,19 @@ func TakeOverImpl(takeOver func(http.ResponseWriter, *http.Request, context.Cont
 	h.status = http.StatusSwitchingProtocols
 	takeOver(h.writer, h.request, h.stopping)
 }
+
+// RequestContextImpl is the request's context: done once the client hangs up, and carrying what
+// middleware put in it, such as the span a tracing middleware started.
+func RequestContextImpl(h *handle) context.Context { return h.request.Context() }
+
+// SetRequestContextImpl gives the request a new context, for the route and the middleware inside.
+func SetRequestContextImpl(ctx context.Context, h *handle) { h.request = h.request.WithContext(ctx) }
+
+// RoutePatternImpl is the pattern of the route that serves the request, such as /users/:id, once
+// the server chose one.
+func RoutePatternImpl[R any](nothing R, just func(string) R, h *handle) R {
+	if h.route == nil {
+		return nothing
+	}
+	return just(h.route.pattern)
+}

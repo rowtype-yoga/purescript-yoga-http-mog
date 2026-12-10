@@ -36,10 +36,22 @@
               "foreign-object": ">=4.1.1 <5.0.0"
             },
             {
+              "go-crypto": "*"
+            },
+            {
               "go-http": "*"
             },
             {
               "go-io": "*"
+            },
+            {
+              "go-jwt": "*"
+            },
+            {
+              "go-oauth": "*"
+            },
+            {
+              "go-otel": "*"
             },
             {
               "maybe": ">=6.0.1 <7.0.0"
@@ -48,10 +60,16 @@
               "newtype": ">=5.0.1 <6.0.0"
             },
             {
+              "now": ">=6.0.1 <7.0.0"
+            },
+            {
               "prelude": ">=6.0.3 <7.0.0"
             },
             {
               "record": ">=4.0.1 <5.0.0"
+            },
+            {
+              "refs": ">=6.0.0 <7.0.0"
             },
             {
               "strings": ">=6.1.0 <7.0.0"
@@ -78,10 +96,10 @@
               "yoga-json": ">=5.2.2 <6.0.0"
             },
             {
-              "yoga-om": ">=1.5.2 <3.0.0"
+              "yoga-om": ">=2.2.1 <3.0.0"
             },
             {
-              "yoga-om-layer": ">=1.2.2 <3.0.0"
+              "yoga-om-layer": ">=2.2.0 <3.0.0"
             }
           ]
         },
@@ -129,7 +147,7 @@
               "yoga-go-http-om": "*"
             },
             {
-              "yoga-om": ">=1.5.2 <2.0.0"
+              "yoga-om": ">=1.5.2 <3.0.0"
             }
           ]
         },
@@ -141,27 +159,57 @@
     "extra_packages": {
       "go-bytes": {
         "git": "https://github.com/i-am-the-slime/purescript-go.git",
-        "ref": "v0.9.0",
+        "ref": "v0.12.0",
         "subdir": "packages/go-bytes"
+      },
+      "go-crypto": {
+        "git": "https://github.com/i-am-the-slime/purescript-go.git",
+        "ref": "v0.12.0",
+        "subdir": "packages/go-crypto"
+      },
+      "go-encoding": {
+        "git": "https://github.com/i-am-the-slime/purescript-go.git",
+        "ref": "v0.12.0",
+        "subdir": "packages/go-encoding"
       },
       "go-http": {
         "git": "https://github.com/i-am-the-slime/purescript-go.git",
-        "ref": "v0.9.0",
+        "ref": "v0.12.0",
         "subdir": "packages/go-http"
       },
       "go-io": {
         "git": "https://github.com/i-am-the-slime/purescript-go.git",
-        "ref": "v0.9.0",
+        "ref": "v0.12.0",
         "subdir": "packages/go-io"
+      },
+      "go-jwt": {
+        "git": "https://github.com/i-am-the-slime/purescript-go.git",
+        "ref": "v0.12.0",
+        "subdir": "packages/go-jwt"
+      },
+      "go-oauth": {
+        "git": "https://github.com/i-am-the-slime/purescript-go.git",
+        "ref": "v0.12.0",
+        "subdir": "packages/go-oauth"
       },
       "go-os": {
         "git": "https://github.com/i-am-the-slime/purescript-go.git",
-        "ref": "v0.9.0",
+        "ref": "v0.12.0",
         "subdir": "packages/go-os"
+      },
+      "go-otel": {
+        "git": "https://github.com/i-am-the-slime/purescript-go.git",
+        "ref": "v0.12.0",
+        "subdir": "packages/go-otel"
+      },
+      "go-slog": {
+        "git": "https://github.com/i-am-the-slime/purescript-go.git",
+        "ref": "v0.12.0",
+        "subdir": "packages/go-slog"
       },
       "go-websocket": {
         "git": "https://github.com/i-am-the-slime/purescript-go.git",
-        "ref": "v0.9.0",
+        "ref": "v0.12.0",
         "subdir": "packages/go-websocket"
       }
     }
@@ -550,9 +598,38 @@
     "go-bytes": {
       "type": "git",
       "url": "https://github.com/i-am-the-slime/purescript-go.git",
-      "rev": "45d20a254a6a1bffda25d942081d82882e4c19fe",
+      "rev": "2207e2ffcea1b76f6334c44fdf1cc83e57299a33",
       "subdir": "packages/go-bytes",
       "dependencies": [
+        "newtype",
+        "prelude"
+      ]
+    },
+    "go-crypto": {
+      "type": "git",
+      "url": "https://github.com/i-am-the-slime/purescript-go.git",
+      "rev": "2207e2ffcea1b76f6334c44fdf1cc83e57299a33",
+      "subdir": "packages/go-crypto",
+      "dependencies": [
+        "effect",
+        "either",
+        "exceptions",
+        "go-bytes",
+        "go-io",
+        "go-os",
+        "maybe",
+        "newtype",
+        "prelude"
+      ]
+    },
+    "go-encoding": {
+      "type": "git",
+      "url": "https://github.com/i-am-the-slime/purescript-go.git",
+      "rev": "2207e2ffcea1b76f6334c44fdf1cc83e57299a33",
+      "subdir": "packages/go-encoding",
+      "dependencies": [
+        "either",
+        "go-bytes",
         "newtype",
         "prelude"
       ]
@@ -560,24 +637,34 @@
     "go-http": {
       "type": "git",
       "url": "https://github.com/i-am-the-slime/purescript-go.git",
-      "rev": "45d20a254a6a1bffda25d942081d82882e4c19fe",
+      "rev": "2207e2ffcea1b76f6334c44fdf1cc83e57299a33",
       "subdir": "packages/go-http",
       "dependencies": [
         "aff",
+        "arrays",
         "datetime",
         "effect",
         "either",
+        "exceptions",
         "go-bytes",
+        "go-crypto",
+        "go-encoding",
         "go-io",
+        "go-os",
+        "integers",
         "maybe",
         "newtype",
-        "prelude"
+        "now",
+        "numbers",
+        "prelude",
+        "record",
+        "strings"
       ]
     },
     "go-io": {
       "type": "git",
       "url": "https://github.com/i-am-the-slime/purescript-go.git",
-      "rev": "45d20a254a6a1bffda25d942081d82882e4c19fe",
+      "rev": "2207e2ffcea1b76f6334c44fdf1cc83e57299a33",
       "subdir": "packages/go-io",
       "dependencies": [
         "aff",
@@ -599,10 +686,52 @@
         "tuples"
       ]
     },
+    "go-jwt": {
+      "type": "git",
+      "url": "https://github.com/i-am-the-slime/purescript-go.git",
+      "rev": "2207e2ffcea1b76f6334c44fdf1cc83e57299a33",
+      "subdir": "packages/go-jwt",
+      "dependencies": [
+        "arrays",
+        "datetime",
+        "effect",
+        "either",
+        "exceptions",
+        "foreign",
+        "go-bytes",
+        "go-crypto",
+        "go-encoding",
+        "go-io",
+        "maybe",
+        "newtype",
+        "prelude",
+        "record",
+        "strings",
+        "yoga-json"
+      ]
+    },
+    "go-oauth": {
+      "type": "git",
+      "url": "https://github.com/i-am-the-slime/purescript-go.git",
+      "rev": "2207e2ffcea1b76f6334c44fdf1cc83e57299a33",
+      "subdir": "packages/go-oauth",
+      "dependencies": [
+        "datetime",
+        "effect",
+        "either",
+        "foreign",
+        "go-crypto",
+        "go-io",
+        "maybe",
+        "newtype",
+        "prelude",
+        "yoga-json"
+      ]
+    },
     "go-os": {
       "type": "git",
       "url": "https://github.com/i-am-the-slime/purescript-go.git",
-      "rev": "45d20a254a6a1bffda25d942081d82882e4c19fe",
+      "rev": "2207e2ffcea1b76f6334c44fdf1cc83e57299a33",
       "subdir": "packages/go-os",
       "dependencies": [
         "aff",
@@ -618,10 +747,50 @@
         "prelude"
       ]
     },
+    "go-otel": {
+      "type": "git",
+      "url": "https://github.com/i-am-the-slime/purescript-go.git",
+      "rev": "2207e2ffcea1b76f6334c44fdf1cc83e57299a33",
+      "subdir": "packages/go-otel",
+      "dependencies": [
+        "aff",
+        "datetime",
+        "effect",
+        "either",
+        "exceptions",
+        "go-http",
+        "go-io",
+        "go-slog",
+        "maybe",
+        "newtype",
+        "prelude",
+        "record",
+        "refs",
+        "transformers",
+        "tuples",
+        "variant",
+        "yoga-om"
+      ]
+    },
+    "go-slog": {
+      "type": "git",
+      "url": "https://github.com/i-am-the-slime/purescript-go.git",
+      "rev": "2207e2ffcea1b76f6334c44fdf1cc83e57299a33",
+      "subdir": "packages/go-slog",
+      "dependencies": [
+        "datetime",
+        "effect",
+        "go-io",
+        "maybe",
+        "newtype",
+        "prelude",
+        "record"
+      ]
+    },
     "go-websocket": {
       "type": "git",
       "url": "https://github.com/i-am-the-slime/purescript-go.git",
-      "rev": "45d20a254a6a1bffda25d942081d82882e4c19fe",
+      "rev": "2207e2ffcea1b76f6334c44fdf1cc83e57299a33",
       "subdir": "packages/go-websocket",
       "dependencies": [
         "either",

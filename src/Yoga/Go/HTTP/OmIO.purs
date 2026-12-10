@@ -7,15 +7,17 @@ module Yoga.Go.HTTP.OmIO
 import Prelude
 
 import Control.Monad.Except (ExceptT, runExceptT)
-import Control.Monad.Error.Class (class MonadError, class MonadThrow)
-import Control.Monad.Reader (class MonadAsk, class MonadReader, ReaderT, runReaderT)
+import Control.Monad.Error.Class (class MonadError, class MonadThrow, throwError)
+import Control.Monad.Reader (class MonadAsk, class MonadReader, ReaderT, ask, asks, runReaderT)
 import Control.Monad.Rec.Class (class MonadRec)
 import Control.Monad.Trans.Class (lift)
-import Data.Either (Either)
+import Data.Either (Either(..))
 import Data.Variant (Variant)
 import Effect.Class (class MonadEffect, liftEffect)
 import Effect.Exception (Error)
-import Go.IO (IO)
+import Effect.Ref as Ref
+import Go.IO (IO, throwIO, try)
+import Go.OTel.Trace (class HasGoContext, class MonadTrace, errorFailure, goContextRef, onFailure, variantFailure)
 
 newtype OmIO ctx err a = OmIO (ReaderT ctx (ExceptT (Variant (exception :: Error | err)) IO) a)
 
@@ -38,3 +40,24 @@ liftIO action = OmIO (lift (lift action))
 
 runOmIO :: forall ctx err a. ctx -> OmIO ctx err a -> IO (Either (Variant (exception :: Error | err)) a)
 runOmIO context (OmIO om) = runExceptT (runReaderT om context)
+
+-- | The span an `OmIO` runs in is the `Context` in its context's `goContext` field, which a
+-- | handler gets from the request: `withSpan` and `@~` set it to the child span's context for
+-- | their block and restore it afterwards. They record a failure in either channel, a variant of
+-- | the error row or an exception the `IO` throws, and pass it on unchanged.
+instance HasGoContext ctx => MonadTrace (OmIO ctx err) where
+  traceContext = asks goContextRef >>= \reference -> Ref.read reference # liftEffect
+  localTraceContext traced action = do
+    reference <- asks goContextRef
+    previous <- Ref.read reference # liftEffect
+    Ref.write traced reference # liftEffect
+    result <- onFailure action \_ -> Ref.write previous reference
+    Ref.write previous reference # liftEffect
+    pure result
+  onFailure action handler = do
+    context <- ask
+    outcome <- liftIO (try (runOmIO context action))
+    case outcome of
+      Left thrown -> liftIO (liftEffect (handler (errorFailure thrown)) *> throwIO thrown)
+      Right (Left failure) -> liftEffect (handler (variantFailure failure)) *> throwError failure
+      Right (Right value) -> pure value

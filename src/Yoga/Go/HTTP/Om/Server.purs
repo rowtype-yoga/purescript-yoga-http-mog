@@ -43,6 +43,10 @@ module Yoga.Go.HTTP.Om.Server
   , requestHeader
   , setResponseHeader
   , responseStatus
+  , requestContext
+  , setRequestContext
+  , requestRoute
+  , RoutePattern(..)
   ) where
 
 import Prelude
@@ -61,6 +65,8 @@ import Foreign (Foreign, isNull, isUndefined, typeOf, unsafeFromForeign, unsafeT
 import Foreign.Object (Object)
 import Foreign.Object as Object
 import Go.IO (catch, throwIO)
+import Go.IO.Context (Context)
+import Go.OTel (class ToAttributeValue)
 import Go.IO.Internal (IO(..))
 import Go.IO.MVar (newEmptyMVar, putMVar, takeMVar)
 import Go.Net.HTTP (TakeOver)
@@ -384,3 +390,30 @@ aroundEveryRequest around = setAroundImpl (aroundServing around servingTheRoute)
 foreign import setAroundImpl :: Serving -> Server -> Effect Unit
 foreign import serveRouteImpl :: RequestHandle -> Effect Unit -> Effect Unit
 foreign import takeOverImpl :: TakeOver -> RequestHandle -> Effect Unit
+
+-- | The request's Go context: done once the client hangs up, and carrying what middleware put in
+-- | it, such as the span `Yoga.Go.HTTP.Om.Telemetry.tracing` started.
+requestContext :: RequestHandle -> Effect Context
+requestContext = requestContextImpl
+
+-- | Gives the request a new context, for the route and the middleware inside this one.
+setRequestContext :: Context -> RequestHandle -> IO Unit
+setRequestContext context request = IO (setRequestContextImpl context request)
+
+-- | The pattern of the route that serves the request, `/users/:id`, once the server has chosen
+-- | one: middleware around a route always sees it, middleware around every request only after
+-- | `serve`, and never for a request no route serves.
+requestRoute :: RequestHandle -> Effect (Maybe RoutePattern)
+requestRoute = routePatternImpl Nothing (Just <<< RoutePattern)
+
+-- | A route's pattern, `/users/:id`: OpenTelemetry's `http.route`.
+newtype RoutePattern = RoutePattern String
+
+derive instance Newtype RoutePattern _
+derive newtype instance Eq RoutePattern
+derive newtype instance Show RoutePattern
+derive newtype instance ToAttributeValue RoutePattern
+
+foreign import requestContextImpl :: RequestHandle -> Effect Context
+foreign import setRequestContextImpl :: Context -> RequestHandle -> Effect Unit
+foreign import routePatternImpl :: forall r. r -> (String -> r) -> RequestHandle -> Effect r
