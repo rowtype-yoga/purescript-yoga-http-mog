@@ -18,6 +18,7 @@ module Yoga.HTTP.Mog.Server
   , addRoute
   , addRouteAff
   , addTakeOver
+  , takeOver
   , addServing
   , sendingAff
   , sendingIO
@@ -50,6 +51,12 @@ module Yoga.HTTP.Mog.Server
   ) where
 
 import Prelude
+
+
+import Type.Proxy (Proxy(..))
+
+import Yoga.HTTP.API.Path (class PathPattern, pathPattern)
+import Yoga.HTTP.API.Route.RenderMethod (class RenderMethod, renderMethod)
 
 import Data.Array as Array
 import Data.Either (Either(..), either)
@@ -182,6 +189,19 @@ addRouteAff method path bodyKind handler = addServing method path bodyKind (send
 addTakeOver :: String -> String -> (RequestData -> TakeOver) -> Server -> Effect Unit
 addTakeOver method path takeOver = addRoute method path NoRequestBody \request ->
   IO (takeOverImpl (takeOver (requestData request)) request)
+
+-- | `addTakeOver` for a method and a path written as types, as routes are:
+-- | `takeOver @GET @"metrics" (const (Prometheus.metrics prometheus)) server`, or with a capture,
+-- | `takeOver @GET @("rooms" / "room" : String) chat server`.
+-- | `addTakeOver` for a method and a path written as types, as routes are:
+takeOver
+  :: forall @method @path
+   . RenderMethod method
+  => PathPattern path
+  => (RequestData -> TakeOver)
+  -> Server
+  -> Effect Unit
+takeOver = addTakeOver (renderMethod (Proxy :: Proxy method)) (pathPattern (Proxy :: Proxy path))
 
 addServing :: String -> String -> BodyKind -> Serving -> Server -> Effect Unit
 addServing method path bodyKind serving server = addRouteImpl method path (bodyKindName bodyKind) serving server

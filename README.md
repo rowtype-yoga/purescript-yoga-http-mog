@@ -18,29 +18,25 @@ workspace:
   extraPackages:
     yoga-http-mog:
       git: https://github.com/rowtype-yoga/purescript-yoga-http-mog.git
-      ref: v0.4.1
+      ref: v0.6.0
     go-io:
       git: https://github.com/i-am-the-slime/purescript-go.git
       ref: v0.12.0
       subdir: packages/go-io
 ```
 
-You need googoo 0.1.19-go.5 or newer and Go 1.27.
+You need googoo 0.1.19-go.6 or newer and Go 1.27. The Go package set has it with everything it needs.
 
 ## Hello API
 
 ```purescript
 module Main where
 
-import Prelude
+import Yoga.HTTP.Mog.Prelude
 
-import Effect (Effect)
 import Effect.Class.Console (log)
 import Go.IO (launchIO_)
-import Yoga.HTTP.Mog (Handler, Host(..), Port(..), createServer, defaultServerOptions, handle, listen, registerAPI, reject, respond)
-import Yoga.HTTP.Mog.Route (GET, Route)
-import Yoga.HTTP.API.Path (type (/), type (:))
-import Yoga.Om (ask)
+import Yoga.HTTP.Mog (Host(..), Port(..), createServer, defaultServerOptions, listen, registerAPI)
 
 type User = { id :: Int, name :: String }
 
@@ -173,7 +169,7 @@ but you're down to one core.
 
 ## WebSockets
 
-`addTakeOver` gives a route to something that answers the request itself, such as
+`takeOver` gives a route, its method and path written as types like a route's, to something that answers the request itself, such as
 [go-websocket](https://github.com/i-am-the-slime/purescript-go)'s `upgrade`. It gets the request's
 path parameters, query, headers and cookies first, say to check who's asking:
 
@@ -181,7 +177,7 @@ path parameters, query, headers and cookies first, say to check who's asking:
 main :: Effect Unit
 main = do
   server <- createServer defaultServerOptions
-  addTakeOver "GET" "/rooms/:room" room server
+  server # takeOver @GET @("rooms" / "room" : String) room
   launchIO_ (void (listen { host: Host "127.0.0.1", port: Port 8080 } server))
 
 room :: RequestData -> TakeOver

@@ -2,6 +2,7 @@ package:
   name: yoga-http-mog
   dependencies:
     - mog: "*"
+    - mog-prelude: "*"
     - aff: ">=8.0.1 <9.0.0"
     - arrays: ">=7.3.1 <8.0.0"
     - bifunctors: ">=6.1.1 <7.0.0"
@@ -48,7 +49,7 @@ package:
       - go-os
       - go-websocket
   publish:
-    version: 0.1.2
+    version: 0.6.0
     license: MIT
     location:
       githubOwner: rowtype-yoga
@@ -57,8 +58,20 @@ workspace:
   extraPackages:
     mog:
       git: https://github.com/rowtype-yoga/purescript-mog.git
-      ref: v0.1.0
+      ref: v0.2.0
       subdir: packages/mog
+    mog-slog:
+      git: https://github.com/rowtype-yoga/purescript-mog.git
+      ref: v0.2.0
+      subdir: packages/mog-slog
+    mog-layer:
+      git: https://github.com/rowtype-yoga/purescript-mog.git
+      ref: v0.2.0
+      subdir: packages/mog-layer
+    mog-prelude:
+      git: https://github.com/rowtype-yoga/purescript-mog.git
+      ref: v0.2.0
+      subdir: packages/mog-prelude
     go-bytes:
       git: https://github.com/i-am-the-slime/purescript-go.git
       ref: v0.12.0

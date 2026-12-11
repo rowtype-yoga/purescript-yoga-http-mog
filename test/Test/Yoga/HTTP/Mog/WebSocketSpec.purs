@@ -15,8 +15,10 @@ import Go.Net.HTTP (TakeOver, URL(..))
 import Go.Net.WebSocket (CloseReason(..), Connection)
 import Go.Net.WebSocket as WebSocket
 import Test.Spec (Spec, describe, it)
+import Yoga.HTTP.API.Path (type (/), type (:))
+import Yoga.HTTP.API.Route.Method (GET)
 import Test.Spec.Assertions (shouldEqual)
-import Yoga.HTTP.Mog.Server (Host(..), Port(..), RequestData, Server, addTakeOver, close, createServer, defaultServerOptions, listen)
+import Yoga.HTTP.Mog.Server (Host(..), Port(..), RequestData, Server, close, takeOver, createServer, defaultServerOptions, listen)
 
 spec :: Spec Unit
 spec = describe "addTakeOver" do
@@ -46,7 +48,7 @@ spec = describe "addTakeOver" do
 started :: IO (Server /\ (String -> URL))
 started = do
   server <- createServer defaultServerOptions # liftEffect
-  addTakeOver "GET" "/rooms/:room" room server # liftEffect
+  takeOver @GET @("rooms" / "room" : String) room server # liftEffect
   bound <- listen { host: Host "127.0.0.1", port: Port 0 } server
   pure (server /\ \path -> URL ("ws://127.0.0.1:" <> show (un Port bound.port) <> path))
 

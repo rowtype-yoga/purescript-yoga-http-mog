@@ -20,6 +20,16 @@ module Yoga.HTTP.Mog.Security
   , refresh
   , discover
   , verifyIDToken
+  , TokenErrors
+  , TOKEN_ERRORS
+  , WRONG_PASSWORD
+  , INVALID_TOKEN
+  , TOKEN_EXPIRED
+  , TOKEN_NOT_YET_VALID
+  , WRONG_AUDIENCE
+  , WRONG_ISSUER
+  , OAUTH_ERROR
+  , INVALID_ID_TOKEN
   ) where
 
 import Prelude
@@ -41,11 +51,25 @@ import Go.OIDC (Issuer, Nonce, OIDCError(..), Provider, VerifiedIDToken)
 import Go.OIDC as OIDC
 import Control.Monad.Reader (asks)
 import Prim.Row (class Nub, class Union)
-import Mog (Mog, liftIO)
+import Mog (GO_CONTEXT, Mog, liftIO, throw)
 import Yoga.JSON (class ReadForeign, class WriteForeign)
-import Yoga.Om (throw)
+import Type.Row (type (+))
 
-verifyPassword :: forall ctx err. PasswordHash -> Password -> Mog ctx (wrongPassword :: Unit | err) Unit
+type WRONG_PASSWORD r = (wrongPassword :: Unit | r)
+type INVALID_TOKEN r = (invalidToken :: String | r)
+type TOKEN_EXPIRED r = (tokenExpired :: String | r)
+type TOKEN_NOT_YET_VALID r = (tokenNotYetValid :: String | r)
+type WRONG_AUDIENCE r = (wrongAudience :: String | r)
+type WRONG_ISSUER r = (wrongIssuer :: String | r)
+type OAUTH_ERROR r = (oauthError :: OAuthError | r)
+type INVALID_ID_TOKEN r = (invalidIDToken :: String | r)
+
+-- | Every way a token can fail verification.
+type TOKEN_ERRORS r = INVALID_TOKEN + TOKEN_EXPIRED + TOKEN_NOT_YET_VALID + WRONG_AUDIENCE + WRONG_ISSUER + r
+
+type TokenErrors r = TOKEN_ERRORS r
+
+verifyPassword :: forall ctx err. PasswordHash -> Password -> Mog ctx (WRONG_PASSWORD + err) Unit
 verifyPassword hash password = liftEffect (Password.verifyPassword hash password) >>= case _ of
   Right _ -> pure unit
   Left _ -> throw { wrongPassword: unit }
@@ -65,15 +89,6 @@ signJWT
   -> Mog ctx err Token
 signJWT key options claims = liftEffect (JWT.signJWT key options claims)
 
-type TokenErrors err =
-  ( invalidToken :: String
-  , tokenExpired :: String
-  , tokenNotYetValid :: String
-  , wrongAudience :: String
-  , wrongIssuer :: String
-  | err
-  )
-
 -- | Verifies the token. A JWK Set that can't be fetched is an outage, so it throws.
 verifyJWT
   :: forall @claims ctx err options rest merged
@@ -84,7 +99,7 @@ verifyJWT
   => Keys
   -> { | options }
   -> Token
-  -> Mog ctx (TokenErrors err) (Verified claims)
+  -> Mog ctx (TOKEN_ERRORS + err) (Verified claims)
 verifyJWT keys options token = liftIO (JWT.verifyJWT @claims keys options token) >>= case _ of
   Right verified -> pure verified
   Left problem -> case problem of
@@ -95,7 +110,7 @@ verifyJWT keys options token = liftIO (JWT.verifyJWT @claims keys options token)
     KeysUnavailable why -> liftEffect (Exception.throw ("verifyJWT: the keys are unavailable: " <> why))
     other -> throw { invalidToken: show other }
 
-goContext :: forall r err. Mog { goContext :: Ref Context | r } err Context
+goContext :: forall r err. Mog { | GO_CONTEXT + r } err Context
 goContext = asks _.goContext >>= (liftEffect <<< Ref.read)
 
 exchange
@@ -103,7 +118,7 @@ exchange
    . Client
   -> AuthorizationCode
   -> PKCEVerifier
-  -> Mog { goContext :: Ref Context | r } (oauthError :: OAuthError | err) Tokens
+  -> Mog { | GO_CONTEXT + r } (OAUTH_ERROR + err) Tokens
 exchange client code verifier = do
   context <- goContext
   liftIO (OAuth2.exchange context client code verifier) >>= case _ of
@@ -114,7 +129,7 @@ refresh
   :: forall r err
    . Client
   -> RefreshToken
-  -> Mog { goContext :: Ref Context | r } (oauthError :: OAuthError | err) Tokens
+  -> Mog { | GO_CONTEXT + r } (OAUTH_ERROR + err) Tokens
 refresh client token = do
   context <- goContext
   liftIO (OAuth2.refresh context client token) >>= case _ of
@@ -122,7 +137,7 @@ refresh client token = do
     Left problem -> throw { oauthError: problem }
 
 -- | Discovers the provider. One that can't be reached is an outage, so it throws.
-discover :: forall r err. Issuer -> Mog { goContext :: Ref Context | r } err Provider
+discover :: forall r err. Issuer -> Mog { | GO_CONTEXT + r } err Provider
 discover issuer = do
   context <- goContext
   liftIO (OIDC.discover context issuer) >>= case _ of
@@ -136,7 +151,7 @@ verifyIDToken
   -> ClientId
   -> Maybe Nonce
   -> IDToken
-  -> Mog { goContext :: Ref Context | r } (invalidIDToken :: String | err) (VerifiedIDToken claims)
+  -> Mog { | GO_CONTEXT + r } (INVALID_ID_TOKEN + err) (VerifiedIDToken claims)
 verifyIDToken provider clientId nonce token = do
   context <- goContext
   liftIO (OIDC.verifyIDToken @claims context provider clientId nonce token) >>= case _ of

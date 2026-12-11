@@ -13,6 +13,6 @@ module Yoga.HTTP.Mog
 import Yoga.HTTP.Mog.API (registerAPI, registerAPILayer, registerAPIWith)
 import Yoga.HTTP.Mog.Middleware (Middleware(..), answerJSON, aroundHandler, useMiddleware, withMiddleware)
 import Yoga.HTTP.Mog.Route (Handler(..), handle, handleAff, mapReject, reject, rejectWith, respond, respondNoContent, respondNotModified, respondWith)
-import Yoga.HTTP.Mog.Server (BodyKind(..), BodyLimit(..), BoundAddress, Host(..), ListenOptions, Port(..), RequestData, RequestHandle, Server, ServerOptions, addRoute, addRouteAff, addTakeOver, close, closeAff, createServer, defaultServerOptions, listen, listenAff, requestData, requestHeader, requestMethod, requestPath, responseStatus, setResponseHeader, sendResponse, sendResponseAff, sendResponseWithoutBody, sendResponseWithoutBodyAff)
+import Yoga.HTTP.Mog.Server (BodyKind(..), BodyLimit(..), BoundAddress, Host(..), ListenOptions, Port(..), RequestData, RequestHandle, Server, ServerOptions, addRoute, addRouteAff, addTakeOver, takeOver, close, closeAff, createServer, defaultServerOptions, listen, listenAff, requestData, requestHeader, requestMethod, requestPath, responseStatus, setResponseHeader, sendResponse, sendResponseAff, sendResponseWithoutBody, sendResponseWithoutBodyAff)
 import Yoga.HTTP.Mog.Server.Layer (BoundAddressL, ServerL, listenLayer, serverLayer)
 import Mog (Mog, liftIO, runMog)
