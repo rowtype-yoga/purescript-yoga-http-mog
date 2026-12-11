@@ -69,8 +69,9 @@ import Go.IO.Context (Context)
 import Go.OTel (class ToAttributeValue)
 import Go.IO.Internal (IO(..))
 import Go.IO.MVar (newEmptyMVar, putMVar, takeMVar)
+import Go.Log.Slog (class Loggable)
 import Go.Net.HTTP (TakeOver)
-import Yoga.JSON (unsafeStringify)
+import Yoga.JSON (class ReadForeign, class WriteForeign, unsafeStringify)
 
 -- | The route table and, once listening, the Go `http.Server`.
 foreign import data Server :: Type
@@ -96,6 +97,15 @@ derive newtype instance Show Host
 derive newtype instance Eq Port
 derive newtype instance Ord Port
 derive newtype instance Show Port
+-- A host and port go into logs, span attributes and config files as they are.
+derive newtype instance Loggable Host
+derive newtype instance Loggable Port
+derive newtype instance ToAttributeValue Host
+derive newtype instance ToAttributeValue Port
+derive newtype instance ReadForeign Host
+derive newtype instance ReadForeign Port
+derive newtype instance WriteForeign Host
+derive newtype instance WriteForeign Port
 derive newtype instance Eq BodyLimit
 derive newtype instance Show BodyLimit
 

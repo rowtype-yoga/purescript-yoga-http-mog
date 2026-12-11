@@ -18,6 +18,7 @@ package:
     - go-jwt: "*"
     - go-oauth: "*"
     - go-otel: "*"
+    - go-slog: "*"
     - maybe: ">=6.0.1 <7.0.0"
     - newtype: ">=5.0.1 <6.0.0"
     - now: ">=6.0.1 <7.0.0"
