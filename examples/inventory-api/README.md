@@ -7,7 +7,7 @@ A small shop's stock as a REST API, in one PureScript file that googoo turns int
 - SKUs, names and quantities become newtypes the moment they arrive. A SKU in the path is parsed
   by the route itself, so a handler never sees a bad one.
 - Errors are `reject @"conflict" { error: … }`: the compiler checks the route can answer that.
-- The stock is an `IORef (Map Sku Product)` that every handler gets from the Om context, and every
+- The stock is an `IORef (Map Sku Product)` that every handler gets from the Mog context, and every
   change is one atomic swap. Requests run on goroutines, on every core.
 
 ```purescript
@@ -30,7 +30,7 @@ The whole thing is [src/Main.purs](src/Main.purs).
 
 ## Running it
 
-You need googoo 0.1.18-go.5 or newer and Go 1.27 (`brew install spago i-am-the-slime/tap/googoo`).
+You need googoo 0.1.19-go.6 or newer and Go 1.27 (`brew install spago i-am-the-slime/tap/googoo`).
 
 ```bash
 cd examples/inventory-api
@@ -38,7 +38,7 @@ googoo run --go
 ```
 
 It gets its packages from the
-[Go package set](https://github.com/rowtype-yoga/purescript-go-package-sets) `go-0.1.18-20261126.3`.
+[Go package set](https://github.com/rowtype-yoga/purescript-go-package-sets), at the commit that added yoga-http-mog.
 
 ```
 $ curl --json '{"sku":"WIDGET-1","name":"Widget","stock":12}' localhost:8070/products

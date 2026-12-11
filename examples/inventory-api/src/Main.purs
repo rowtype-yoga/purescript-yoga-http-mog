@@ -20,8 +20,8 @@ import Effect.Class (liftEffect)
 import Go.IO (IO, launchIO_)
 import Go.IO.Console (log)
 import Go.IO.IORef (IORef, atomicModifyIORef', newIORef, readIORef)
-import Yoga.Go.HTTP.Om (Handler, Host(..), OmIO, Port(..), createServer, defaultServerOptions, handle, listen, liftIO, registerAPIWith, reject, respond)
-import Yoga.Go.HTTP.Om.Route (GET, JSON, POST, Response, Route)
+import Yoga.HTTP.Mog (Handler, Host(..), Mog, Port(..), createServer, defaultServerOptions, handle, listen, liftIO, registerAPIWith, reject, respond)
+import Yoga.HTTP.Mog.Route (GET, JSON, POST, Response, Route)
 import Yoga.HTTP.API.Path (class ParseParam, type (/), type (:), type (:?))
 import Yoga.JSON (class WriteForeign)
 import Yoga.Om (ask)
@@ -137,7 +137,7 @@ takeFromShelf sku (Stock wanted) inventory = atomicModifyIORef' inventory \produ
 
 -- Small helpers.
 
-orBadRequest :: forall ctx err a. Either String a -> OmIO ctx (badRequest :: Response () Problem | err) a
+orBadRequest :: forall ctx err a. Either String a -> Mog ctx (badRequest :: Response () Problem | err) a
 orBadRequest = either (\error -> reject @"badRequest" { error }) pure
 
 unknown :: Sku -> Problem

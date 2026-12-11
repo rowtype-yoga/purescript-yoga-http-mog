@@ -15,8 +15,8 @@
             "prelude",
             "strings",
             "tuples",
-            "yoga-go-http-om",
             "yoga-http-api",
+            "yoga-http-mog",
             "yoga-json",
             "yoga-om"
           ]
@@ -28,17 +28,23 @@
     },
     "package_set": {
       "address": {
-        "url": "https://raw.githubusercontent.com/rowtype-yoga/purescript-go-package-sets/go-0.1.18-20261126.3/packages.json"
+        "url": "https://raw.githubusercontent.com/rowtype-yoga/purescript-go-package-sets/0c222f4637d0e86a51b7bbb1f005fa28430095f3/packages.json"
       },
       "compiler": ">=0.15.15 <0.16.0",
       "content": {
         "aff": "8.0.0",
+        "aff-coroutines": "9.0.0",
         "aff-retry": "2.0.0",
         "ansi": "7.0.0",
+        "argonaut-codecs": "9.1.0",
+        "argonaut-core": "7.0.0",
+        "argonaut-generic": "8.0.0",
+        "argonaut-traversals": "10.0.0",
         "arraybuffer-types": "3.0.2",
         "arrays": "7.3.0",
         "avar": "5.0.1",
         "bifunctors": "6.1.0",
+        "bigints": "7.0.1",
         "bubbles": {
           "git": "https://github.com/i-am-the-slime/purescript-bubbles.git",
           "ref": "v0.2.0",
@@ -75,22 +81,37 @@
           ]
         },
         "catenable-lists": "7.0.0",
+        "codec": "6.1.0",
+        "codec-argonaut": "10.0.0",
+        "codec-json": "2.0.0",
+        "colors": "7.0.1",
         "console": "6.1.0",
         "const": "6.0.0",
         "contravariant": "6.0.0",
         "control": "6.0.0",
+        "convertable-options": "1.0.0",
+        "coroutines": "7.0.0",
+        "css": "6.0.0",
         "datetime": "6.1.0",
+        "debug": "6.0.2",
         "distributive": "6.0.0",
+        "dodo-printer": "2.2.3",
         "effect": "4.0.0",
         "either": "6.1.0",
         "enums": "6.0.1",
         "exceptions": "6.1.0",
         "exists": "6.0.0",
+        "exitcodes": "4.0.0",
+        "filterable": "5.0.0",
+        "fixed-points": "7.0.0",
+        "fixed-precision": "5.0.0",
         "foldable-traversable": "6.0.0",
         "foreign": "7.0.0",
         "foreign-object": "4.1.0",
         "fork": "6.0.0",
+        "formatters": "7.0.0",
         "free": "7.1.0",
+        "freet": "7.0.0",
         "functions": "6.0.0",
         "functors": "5.0.0",
         "gen": "4.0.0",
@@ -102,18 +123,121 @@
             "prelude"
           ]
         },
+        "go-archive": {
+          "git": "https://github.com/i-am-the-slime/purescript-go.git",
+          "ref": "v0.12.0",
+          "subdir": "packages/go-archive",
+          "dependencies": [
+            "either",
+            "go-bytes",
+            "go-io",
+            "go-os",
+            "newtype",
+            "prelude"
+          ]
+        },
         "go-bytes": {
           "git": "https://github.com/i-am-the-slime/purescript-go.git",
-          "ref": "v0.3.0",
+          "ref": "v0.12.0",
           "subdir": "packages/go-bytes",
           "dependencies": [
             "newtype",
             "prelude"
           ]
         },
+        "go-compress": {
+          "git": "https://github.com/i-am-the-slime/purescript-go.git",
+          "ref": "v0.12.0",
+          "subdir": "packages/go-compress",
+          "dependencies": [
+            "effect",
+            "either",
+            "go-bytes",
+            "go-io",
+            "prelude"
+          ]
+        },
+        "go-config": {
+          "git": "https://github.com/i-am-the-slime/purescript-go.git",
+          "ref": "v0.12.0",
+          "subdir": "packages/go-config",
+          "dependencies": [
+            "arrays",
+            "effect",
+            "either",
+            "foldable-traversable",
+            "foreign",
+            "go-io",
+            "go-os",
+            "maybe",
+            "newtype",
+            "prelude",
+            "strings",
+            "tuples",
+            "yoga-json"
+          ]
+        },
+        "go-crypto": {
+          "git": "https://github.com/i-am-the-slime/purescript-go.git",
+          "ref": "v0.12.0",
+          "subdir": "packages/go-crypto",
+          "dependencies": [
+            "effect",
+            "either",
+            "exceptions",
+            "go-bytes",
+            "go-io",
+            "go-os",
+            "maybe",
+            "newtype",
+            "prelude"
+          ]
+        },
+        "go-csv": {
+          "git": "https://github.com/i-am-the-slime/purescript-go.git",
+          "ref": "v0.12.0",
+          "subdir": "packages/go-csv",
+          "dependencies": [
+            "effect",
+            "either",
+            "enums",
+            "go-io",
+            "go-os",
+            "maybe",
+            "newtype",
+            "prelude"
+          ]
+        },
+        "go-diagnostics": {
+          "git": "https://github.com/i-am-the-slime/purescript-go.git",
+          "ref": "v0.12.0",
+          "subdir": "packages/go-diagnostics",
+          "dependencies": [
+            "arrays",
+            "effect",
+            "either",
+            "foldable-traversable",
+            "go-http",
+            "go-io",
+            "prelude",
+            "strings",
+            "tuples"
+          ]
+        },
+        "go-encoding": {
+          "git": "https://github.com/i-am-the-slime/purescript-go.git",
+          "ref": "v0.12.0",
+          "subdir": "packages/go-encoding",
+          "dependencies": [
+            "either",
+            "go-bytes",
+            "newtype",
+            "prelude"
+          ]
+        },
         "go-exec": {
           "git": "https://github.com/i-am-the-slime/purescript-go.git",
-          "ref": "v0.3.0",
+          "ref": "v0.12.0",
           "subdir": "packages/go-exec",
           "dependencies": [
             "aff",
@@ -130,22 +254,33 @@
         },
         "go-http": {
           "git": "https://github.com/i-am-the-slime/purescript-go.git",
-          "ref": "v0.3.0",
+          "ref": "v0.12.0",
           "subdir": "packages/go-http",
           "dependencies": [
             "aff",
+            "arrays",
+            "datetime",
             "effect",
             "either",
+            "exceptions",
             "go-bytes",
+            "go-crypto",
+            "go-encoding",
             "go-io",
+            "go-os",
+            "integers",
             "maybe",
             "newtype",
-            "prelude"
+            "now",
+            "numbers",
+            "prelude",
+            "record",
+            "strings"
           ]
         },
         "go-io": {
           "git": "https://github.com/i-am-the-slime/purescript-go.git",
-          "ref": "v0.3.0",
+          "ref": "v0.12.0",
           "subdir": "packages/go-io",
           "dependencies": [
             "aff",
@@ -157,6 +292,7 @@
             "either",
             "exceptions",
             "foldable-traversable",
+            "go-bytes",
             "maybe",
             "newtype",
             "parallel",
@@ -166,9 +302,75 @@
             "tuples"
           ]
         },
+        "go-jwt": {
+          "git": "https://github.com/i-am-the-slime/purescript-go.git",
+          "ref": "v0.12.0",
+          "subdir": "packages/go-jwt",
+          "dependencies": [
+            "arrays",
+            "datetime",
+            "effect",
+            "either",
+            "exceptions",
+            "foreign",
+            "go-bytes",
+            "go-crypto",
+            "go-encoding",
+            "go-io",
+            "maybe",
+            "newtype",
+            "prelude",
+            "record",
+            "strings",
+            "yoga-json"
+          ]
+        },
+        "go-map": {
+          "git": "https://github.com/i-am-the-slime/purescript-go.git",
+          "ref": "v0.12.0",
+          "subdir": "packages/go-map",
+          "dependencies": [
+            "effect",
+            "maybe",
+            "prelude",
+            "tuples"
+          ]
+        },
+        "go-oauth": {
+          "git": "https://github.com/i-am-the-slime/purescript-go.git",
+          "ref": "v0.12.0",
+          "subdir": "packages/go-oauth",
+          "dependencies": [
+            "datetime",
+            "effect",
+            "either",
+            "foreign",
+            "go-crypto",
+            "go-io",
+            "maybe",
+            "newtype",
+            "prelude",
+            "yoga-json"
+          ]
+        },
+        "go-optparse": {
+          "git": "https://github.com/i-am-the-slime/purescript-go.git",
+          "ref": "v0.12.0",
+          "subdir": "packages/go-optparse",
+          "dependencies": [
+            "effect",
+            "enums",
+            "exitcodes",
+            "go-os",
+            "newtype",
+            "optparse",
+            "prelude",
+            "tuples"
+          ]
+        },
         "go-os": {
           "git": "https://github.com/i-am-the-slime/purescript-go.git",
-          "ref": "v0.3.0",
+          "ref": "v0.12.0",
           "subdir": "packages/go-os",
           "dependencies": [
             "aff",
@@ -184,21 +386,157 @@
             "prelude"
           ]
         },
-        "go-time": {
+        "go-otel": {
           "git": "https://github.com/i-am-the-slime/purescript-go.git",
-          "ref": "v0.3.0",
-          "subdir": "packages/go-time",
+          "ref": "v0.12.0",
+          "subdir": "packages/go-otel",
           "dependencies": [
+            "aff",
+            "datetime",
+            "effect",
+            "either",
+            "exceptions",
+            "go-http",
+            "go-io",
+            "go-slog",
+            "maybe",
+            "newtype",
+            "prelude",
+            "record",
+            "refs",
+            "transformers",
+            "tuples",
+            "variant",
+            "yoga-om"
+          ]
+        },
+        "go-prometheus": {
+          "git": "https://github.com/i-am-the-slime/purescript-go.git",
+          "ref": "v0.12.0",
+          "subdir": "packages/go-prometheus",
+          "dependencies": [
+            "effect",
+            "either",
+            "go-http",
+            "go-io",
+            "go-otel",
+            "prelude"
+          ]
+        },
+        "go-signal": {
+          "git": "https://github.com/i-am-the-slime/purescript-go.git",
+          "ref": "v0.12.0",
+          "subdir": "packages/go-signal",
+          "dependencies": [
+            "aff",
             "datetime",
             "effect",
             "either",
             "go-io",
             "maybe",
+            "parallel",
+            "prelude",
+            "tuples"
+          ]
+        },
+        "go-slog": {
+          "git": "https://github.com/i-am-the-slime/purescript-go.git",
+          "ref": "v0.12.0",
+          "subdir": "packages/go-slog",
+          "dependencies": [
+            "datetime",
+            "effect",
+            "go-io",
+            "maybe",
             "newtype",
-            "partial",
+            "prelude",
+            "record"
+          ]
+        },
+        "go-spec": {
+          "git": "https://github.com/i-am-the-slime/purescript-go.git",
+          "ref": "v0.12.0",
+          "subdir": "packages/go-spec",
+          "dependencies": [
+            "aff",
+            "console",
+            "effect",
+            "either",
+            "go-os",
+            "identity",
+            "newtype",
+            "prelude",
+            "spec"
+          ]
+        },
+        "go-sql": {
+          "git": "https://github.com/i-am-the-slime/purescript-go.git",
+          "ref": "v0.12.0",
+          "subdir": "packages/go-sql",
+          "dependencies": [
+            "aff",
+            "arrays",
+            "bifunctors",
+            "datetime",
+            "effect",
+            "either",
+            "foldable-traversable",
+            "foreign",
+            "go-bytes",
+            "go-io",
+            "go-os",
+            "heterogeneous",
+            "maybe",
+            "newtype",
+            "ordered-collections",
+            "prelude",
+            "yoga-json",
+            "yoga-sql-types"
+          ]
+        },
+        "go-strings": {
+          "git": "https://github.com/i-am-the-slime/purescript-go.git",
+          "ref": "v0.12.0",
+          "subdir": "packages/go-strings",
+          "dependencies": [
+            "effect",
             "prelude"
           ]
         },
+        "go-time": {
+          "git": "https://github.com/i-am-the-slime/purescript-go.git",
+          "ref": "v0.12.0",
+          "subdir": "packages/go-time",
+          "dependencies": [
+            "aff",
+            "datetime",
+            "effect",
+            "either",
+            "enums",
+            "exceptions",
+            "go-io",
+            "integers",
+            "js-date",
+            "maybe",
+            "newtype",
+            "prelude"
+          ]
+        },
+        "go-websocket": {
+          "git": "https://github.com/i-am-the-slime/purescript-go.git",
+          "ref": "v0.12.0",
+          "subdir": "packages/go-websocket",
+          "dependencies": [
+            "either",
+            "go-bytes",
+            "go-http",
+            "go-io",
+            "maybe",
+            "newtype",
+            "prelude"
+          ]
+        },
+        "graphs": "8.1.0",
         "harmonica": {
           "git": "https://github.com/i-am-the-slime/purescript-harmonica.git",
           "ref": "v0.2.0",
@@ -224,12 +562,17 @@
         "identity": "6.0.0",
         "int64": "3.0.0",
         "integers": "6.0.0",
+        "interpolate": "5.0.2",
         "invariant": "6.0.0",
         "js-bigints": "2.2.1",
         "js-date": "8.0.0",
         "js-promise": "1.0.0",
         "js-promise-aff": "1.0.0",
+        "js-uri": "3.1.0",
+        "json": "1.1.0",
+        "language-cst-parser": "0.14.1",
         "lazy": "6.0.0",
+        "lcg": "4.0.0",
         "lipgloss": {
           "git": "https://github.com/i-am-the-slime/purescript-lipgloss.git",
           "ref": "v0.2.0",
@@ -243,54 +586,142 @@
         },
         "lists": "7.0.0",
         "literals": "1.0.2",
+        "matryoshka": "1.0.0",
         "maybe": "6.0.0",
         "mmorph": "7.0.0",
+        "mog": {
+          "git": "https://github.com/rowtype-yoga/purescript-mog.git",
+          "ref": "v0.1.0",
+          "subdir": "packages/mog",
+          "dependencies": [
+            "effect",
+            "either",
+            "exceptions",
+            "go-io",
+            "go-otel",
+            "parallel",
+            "prelude",
+            "refs",
+            "tailrec",
+            "transformers",
+            "variant"
+          ]
+        },
+        "mog-layer": {
+          "git": "https://github.com/rowtype-yoga/purescript-mog.git",
+          "ref": "v0.1.0",
+          "subdir": "packages/mog-layer",
+          "dependencies": [
+            "arrays",
+            "effect",
+            "either",
+            "exceptions",
+            "foldable-traversable",
+            "go-io",
+            "maybe",
+            "mog",
+            "prelude",
+            "record",
+            "record-studio",
+            "refs",
+            "typelevel-prelude",
+            "variant"
+          ]
+        },
+        "mog-slog": {
+          "git": "https://github.com/rowtype-yoga/purescript-mog.git",
+          "ref": "v0.1.0",
+          "subdir": "packages/mog-slog",
+          "dependencies": [
+            "go-otel",
+            "go-slog",
+            "mog",
+            "prelude",
+            "transformers"
+          ]
+        },
+        "monad-loops": "0.5.0",
         "newtype": "5.0.0",
+        "node-buffer": "9.0.0",
+        "node-event-emitter": "3.0.0",
+        "node-process": "11.2.0",
+        "node-streams": "9.0.1",
         "nonempty": "7.0.0",
         "now": "6.0.0",
         "nullable": "6.0.0",
         "numbers": "9.0.1",
+        "open-memoize": "6.2.0",
+        "optparse": "5.0.1",
         "ordered-collections": "3.2.0",
         "orders": "6.0.0",
         "parallel": "7.0.0",
+        "parsing": "11.0.0",
         "partial": "4.0.0",
+        "pathy": "9.0.0",
         "pipes": "8.0.0",
+        "posix-types": "6.0.0",
+        "precise": "6.0.0",
         "prelude": "6.0.2",
         "profunctor": "6.0.1",
+        "profunctor-lenses": "8.0.0",
+        "quickcheck": "8.0.1",
+        "quickcheck-laws": "7.0.0",
         "random": "6.0.0",
         "record": "4.0.0",
         "record-studio": "1.0.4",
         "refs": "6.0.0",
+        "routing-duplex": "0.7.0",
+        "run": "5.0.0",
         "safe-coerce": "2.0.0",
         "spec": "8.1.2",
         "st": "6.2.0",
+        "string-parsers": "8.0.0",
         "strings": "6.0.1",
+        "strings-extra": "4.0.0",
         "tailrec": "6.1.0",
+        "these": "6.0.0",
         "transformers": "6.1.0",
         "tuples": "7.0.0",
         "type-equality": "4.0.1",
+        "typelevel-lists": "2.1.0",
+        "typelevel-peano": "1.0.1",
         "typelevel-prelude": "7.0.0",
+        "uint": "7.0.0",
         "uncurried-transformers": "1.1.0",
         "undefined-is-not-a-problem": "1.1.0",
         "unfoldable": "6.0.0",
+        "unicode": "6.0.0",
         "unordered-collections": "3.1.0",
         "unsafe-coerce": "6.0.0",
         "untagged-union": "1.0.0",
+        "uri": "9.0.0",
+        "uuid": "9.0.0",
         "variant": "8.0.0",
         "yoga-connect": {
           "git": "https://github.com/rowtype-yoga/purescript-yoga-connect.git",
-          "ref": "v0.2.0",
+          "ref": "v0.4.0",
           "subdir": "packages/yoga-connect",
           "dependencies": [
+            "arrays",
+            "effect",
+            "either",
+            "functions",
+            "int64",
             "maybe",
+            "newtype",
+            "ordered-collections",
+            "partial",
             "prelude",
+            "record",
+            "strings",
+            "tuples",
             "variant",
             "yoga-protobuf"
           ]
         },
         "yoga-connect-go": {
           "git": "https://github.com/rowtype-yoga/purescript-yoga-connect.git",
-          "ref": "v0.2.0",
+          "ref": "v0.4.0",
           "subdir": "packages/yoga-connect-go",
           "dependencies": [
             "arrays",
@@ -300,8 +731,10 @@
             "exceptions",
             "go-io",
             "maybe",
+            "newtype",
             "prelude",
             "record",
+            "strings",
             "transformers",
             "tuples",
             "type-equality",
@@ -312,9 +745,10 @@
             "yoga-strom-io"
           ]
         },
+        "yoga-format": "1.0.0",
         "yoga-go-http-om": {
           "git": "https://github.com/rowtype-yoga/purescript-yoga-go-http-om.git",
-          "ref": "v0.2.0",
+          "ref": "v0.4.1",
           "dependencies": [
             "aff",
             "arrays",
@@ -326,11 +760,18 @@
             "foldable-traversable",
             "foreign",
             "foreign-object",
+            "go-crypto",
+            "go-http",
             "go-io",
+            "go-jwt",
+            "go-oauth",
+            "go-otel",
             "maybe",
             "newtype",
+            "now",
             "prelude",
             "record",
+            "refs",
             "strings",
             "transformers",
             "tuples",
@@ -344,13 +785,188 @@
           ]
         },
         "yoga-http-api": "0.3.4",
+        "yoga-http-mog": {
+          "git": "https://github.com/rowtype-yoga/purescript-yoga-http-mog.git",
+          "ref": "v0.5.0",
+          "dependencies": [
+            "aff",
+            "arrays",
+            "bifunctors",
+            "datetime",
+            "effect",
+            "either",
+            "exceptions",
+            "foldable-traversable",
+            "foreign",
+            "foreign-object",
+            "go-crypto",
+            "go-http",
+            "go-io",
+            "go-jwt",
+            "go-oauth",
+            "go-otel",
+            "maybe",
+            "mog",
+            "newtype",
+            "now",
+            "parallel",
+            "prelude",
+            "record",
+            "refs",
+            "strings",
+            "transformers",
+            "tuples",
+            "typelevel-prelude",
+            "unsafe-coerce",
+            "variant",
+            "yoga-http-api",
+            "yoga-json",
+            "yoga-om",
+            "yoga-om-layer"
+          ]
+        },
         "yoga-json": "5.2.1",
         "yoga-om": "2.2.1",
-        "yoga-om-layer": "2.1.0",
+        "yoga-om-layer": {
+          "git": "https://github.com/rowtype-yoga/purescript-yoga-om-layer.git",
+          "ref": "v2.2.0",
+          "dependencies": [
+            "aff",
+            "aff-retry",
+            "arrays",
+            "control",
+            "effect",
+            "exceptions",
+            "foldable-traversable",
+            "foreign",
+            "maybe",
+            "nullable",
+            "ordered-collections",
+            "parallel",
+            "prelude",
+            "record",
+            "record-studio",
+            "refs",
+            "tailrec",
+            "transformers",
+            "type-equality",
+            "typelevel-prelude",
+            "unsafe-coerce",
+            "variant",
+            "yoga-om"
+          ]
+        },
         "yoga-options": "0.1.1",
+        "yoga-postgres": {
+          "git": "https://github.com/rowtype-yoga/purescript-yoga-postgres.git",
+          "ref": "v0.4.0",
+          "dependencies": [
+            "aff",
+            "arrays",
+            "datetime",
+            "effect",
+            "either",
+            "enums",
+            "exceptions",
+            "foldable-traversable",
+            "foreign",
+            "heterogeneous",
+            "integers",
+            "js-bigints",
+            "lists",
+            "maybe",
+            "newtype",
+            "nullable",
+            "numbers",
+            "ordered-collections",
+            "prelude",
+            "record",
+            "strings",
+            "transformers",
+            "typelevel-prelude",
+            "unsafe-coerce",
+            "uuid",
+            "yoga-json",
+            "yoga-sql-types"
+          ]
+        },
+        "yoga-postgres-io": {
+          "git": "https://github.com/rowtype-yoga/purescript-yoga-postgres.git",
+          "ref": "v0.4.0",
+          "subdir": "io",
+          "dependencies": [
+            "effect",
+            "either",
+            "exceptions",
+            "foreign",
+            "go-io",
+            "heterogeneous",
+            "maybe",
+            "newtype",
+            "nullable",
+            "ordered-collections",
+            "prelude",
+            "transformers",
+            "typelevel-prelude",
+            "yoga-json",
+            "yoga-postgres",
+            "yoga-sql-types"
+          ]
+        },
+        "yoga-postgres-om": {
+          "git": "https://github.com/rowtype-yoga/purescript-yoga-postgres-om.git",
+          "ref": "v0.2.0",
+          "dependencies": [
+            "aff",
+            "arrays",
+            "console",
+            "effect",
+            "either",
+            "exceptions",
+            "foldable-traversable",
+            "foreign",
+            "foreign-object",
+            "heterogeneous",
+            "maybe",
+            "nullable",
+            "ordered-collections",
+            "prelude",
+            "record",
+            "transformers",
+            "tuples",
+            "typelevel-prelude",
+            "unsafe-coerce",
+            "yoga-json",
+            "yoga-om",
+            "yoga-om-layer",
+            "yoga-postgres",
+            "yoga-sql-types"
+          ]
+        },
+        "yoga-postgres-omio": {
+          "git": "https://github.com/rowtype-yoga/purescript-yoga-postgres-om.git",
+          "ref": "v0.2.0",
+          "subdir": "omio",
+          "dependencies": [
+            "either",
+            "foreign",
+            "go-io",
+            "heterogeneous",
+            "maybe",
+            "ordered-collections",
+            "prelude",
+            "transformers",
+            "variant",
+            "yoga-go-http-om",
+            "yoga-json",
+            "yoga-postgres",
+            "yoga-postgres-io",
+            "yoga-sql-types"
+          ]
+        },
         "yoga-protobuf": {
           "git": "https://github.com/rowtype-yoga/purescript-yoga-protobuf.git",
-          "ref": "v0.2.0",
+          "ref": "v0.3.0",
           "dependencies": [
             "arrays",
             "effect",
@@ -366,9 +982,37 @@
             "prelude"
           ]
         },
+        "yoga-sql-types": {
+          "git": "https://github.com/rowtype-yoga/purescript-yoga-sql-types.git",
+          "ref": "v0.3.0",
+          "dependencies": [
+            "arrays",
+            "bifunctors",
+            "either",
+            "foldable-traversable",
+            "foreign",
+            "foreign-object",
+            "heterogeneous",
+            "identity",
+            "lists",
+            "maybe",
+            "newtype",
+            "nullable",
+            "ordered-collections",
+            "partial",
+            "prelude",
+            "record",
+            "safe-coerce",
+            "transformers",
+            "tuples",
+            "typelevel-prelude",
+            "unsafe-coerce",
+            "yoga-json"
+          ]
+        },
         "yoga-strom-io": {
           "git": "https://github.com/rowtype-yoga/purescript-yoga-connect.git",
-          "ref": "v0.2.0",
+          "ref": "v0.4.0",
           "subdir": "packages/yoga-strom-io",
           "dependencies": [
             "arrays",
@@ -389,7 +1033,22 @@
             "yoga-go-http-om"
           ]
         },
-        "yoga-tree": "1.0.0"
+        "yoga-tree": "1.0.0",
+        "yoga-yaml": {
+          "git": "https://github.com/rowtype-yoga/purescript-yoga-yaml.git",
+          "ref": "v0.1.0",
+          "dependencies": [
+            "arrays",
+            "either",
+            "foldable-traversable",
+            "foreign",
+            "functions",
+            "maybe",
+            "prelude",
+            "transformers",
+            "yoga-json"
+          ]
+        }
       }
     },
     "extra_packages": {}
@@ -753,10 +1412,76 @@
         "unfoldable"
       ]
     },
+    "go-bytes": {
+      "type": "git",
+      "url": "https://github.com/i-am-the-slime/purescript-go.git",
+      "rev": "2207e2ffcea1b76f6334c44fdf1cc83e57299a33",
+      "subdir": "packages/go-bytes",
+      "dependencies": [
+        "newtype",
+        "prelude"
+      ]
+    },
+    "go-crypto": {
+      "type": "git",
+      "url": "https://github.com/i-am-the-slime/purescript-go.git",
+      "rev": "2207e2ffcea1b76f6334c44fdf1cc83e57299a33",
+      "subdir": "packages/go-crypto",
+      "dependencies": [
+        "effect",
+        "either",
+        "exceptions",
+        "go-bytes",
+        "go-io",
+        "go-os",
+        "maybe",
+        "newtype",
+        "prelude"
+      ]
+    },
+    "go-encoding": {
+      "type": "git",
+      "url": "https://github.com/i-am-the-slime/purescript-go.git",
+      "rev": "2207e2ffcea1b76f6334c44fdf1cc83e57299a33",
+      "subdir": "packages/go-encoding",
+      "dependencies": [
+        "either",
+        "go-bytes",
+        "newtype",
+        "prelude"
+      ]
+    },
+    "go-http": {
+      "type": "git",
+      "url": "https://github.com/i-am-the-slime/purescript-go.git",
+      "rev": "2207e2ffcea1b76f6334c44fdf1cc83e57299a33",
+      "subdir": "packages/go-http",
+      "dependencies": [
+        "aff",
+        "arrays",
+        "datetime",
+        "effect",
+        "either",
+        "exceptions",
+        "go-bytes",
+        "go-crypto",
+        "go-encoding",
+        "go-io",
+        "go-os",
+        "integers",
+        "maybe",
+        "newtype",
+        "now",
+        "numbers",
+        "prelude",
+        "record",
+        "strings"
+      ]
+    },
     "go-io": {
       "type": "git",
       "url": "https://github.com/i-am-the-slime/purescript-go.git",
-      "rev": "30228bf274081dcb730b5238c1c00f3fc2363c4c",
+      "rev": "2207e2ffcea1b76f6334c44fdf1cc83e57299a33",
       "subdir": "packages/go-io",
       "dependencies": [
         "aff",
@@ -768,6 +1493,7 @@
         "either",
         "exceptions",
         "foldable-traversable",
+        "go-bytes",
         "maybe",
         "newtype",
         "parallel",
@@ -775,6 +1501,107 @@
         "tailrec",
         "transformers",
         "tuples"
+      ]
+    },
+    "go-jwt": {
+      "type": "git",
+      "url": "https://github.com/i-am-the-slime/purescript-go.git",
+      "rev": "2207e2ffcea1b76f6334c44fdf1cc83e57299a33",
+      "subdir": "packages/go-jwt",
+      "dependencies": [
+        "arrays",
+        "datetime",
+        "effect",
+        "either",
+        "exceptions",
+        "foreign",
+        "go-bytes",
+        "go-crypto",
+        "go-encoding",
+        "go-io",
+        "maybe",
+        "newtype",
+        "prelude",
+        "record",
+        "strings",
+        "yoga-json"
+      ]
+    },
+    "go-oauth": {
+      "type": "git",
+      "url": "https://github.com/i-am-the-slime/purescript-go.git",
+      "rev": "2207e2ffcea1b76f6334c44fdf1cc83e57299a33",
+      "subdir": "packages/go-oauth",
+      "dependencies": [
+        "datetime",
+        "effect",
+        "either",
+        "foreign",
+        "go-crypto",
+        "go-io",
+        "maybe",
+        "newtype",
+        "prelude",
+        "yoga-json"
+      ]
+    },
+    "go-os": {
+      "type": "git",
+      "url": "https://github.com/i-am-the-slime/purescript-go.git",
+      "rev": "2207e2ffcea1b76f6334c44fdf1cc83e57299a33",
+      "subdir": "packages/go-os",
+      "dependencies": [
+        "aff",
+        "datetime",
+        "effect",
+        "either",
+        "exceptions",
+        "go-bytes",
+        "go-io",
+        "maybe",
+        "newtype",
+        "partial",
+        "prelude"
+      ]
+    },
+    "go-otel": {
+      "type": "git",
+      "url": "https://github.com/i-am-the-slime/purescript-go.git",
+      "rev": "2207e2ffcea1b76f6334c44fdf1cc83e57299a33",
+      "subdir": "packages/go-otel",
+      "dependencies": [
+        "aff",
+        "datetime",
+        "effect",
+        "either",
+        "exceptions",
+        "go-http",
+        "go-io",
+        "go-slog",
+        "maybe",
+        "newtype",
+        "prelude",
+        "record",
+        "refs",
+        "transformers",
+        "tuples",
+        "variant",
+        "yoga-om"
+      ]
+    },
+    "go-slog": {
+      "type": "git",
+      "url": "https://github.com/i-am-the-slime/purescript-go.git",
+      "rev": "2207e2ffcea1b76f6334c44fdf1cc83e57299a33",
+      "subdir": "packages/go-slog",
+      "dependencies": [
+        "datetime",
+        "effect",
+        "go-io",
+        "maybe",
+        "newtype",
+        "prelude",
+        "record"
       ]
     },
     "heterogeneous": {
@@ -932,6 +1759,25 @@
         "prelude"
       ]
     },
+    "mog": {
+      "type": "git",
+      "url": "https://github.com/rowtype-yoga/purescript-mog.git",
+      "rev": "51104e257674267ddefc24b2a981e9d7017bcd08",
+      "subdir": "packages/mog",
+      "dependencies": [
+        "effect",
+        "either",
+        "exceptions",
+        "go-io",
+        "go-otel",
+        "parallel",
+        "prelude",
+        "refs",
+        "tailrec",
+        "transformers",
+        "variant"
+      ]
+    },
     "newtype": {
       "type": "registry",
       "version": "5.0.0",
@@ -952,6 +1798,16 @@
         "prelude",
         "tuples",
         "unfoldable"
+      ]
+    },
+    "now": {
+      "type": "registry",
+      "version": "6.0.0",
+      "integrity": "sha256-mTyG4s8tps3XIf0jjV/lME2/QlwMzrQly2wqfSSUM3o=",
+      "dependencies": [
+        "datetime",
+        "effect",
+        "prelude"
       ]
     },
     "nullable": {
@@ -1279,38 +2135,6 @@
         "unsafe-coerce"
       ]
     },
-    "yoga-go-http-om": {
-      "type": "git",
-      "url": "https://github.com/rowtype-yoga/purescript-yoga-go-http-om.git",
-      "rev": "33ca06e8b9dc118d750cbc5cc183c88b6b985f12",
-      "dependencies": [
-        "aff",
-        "arrays",
-        "bifunctors",
-        "datetime",
-        "effect",
-        "either",
-        "exceptions",
-        "foldable-traversable",
-        "foreign",
-        "foreign-object",
-        "go-io",
-        "maybe",
-        "newtype",
-        "prelude",
-        "record",
-        "strings",
-        "transformers",
-        "tuples",
-        "typelevel-prelude",
-        "unsafe-coerce",
-        "variant",
-        "yoga-http-api",
-        "yoga-json",
-        "yoga-om",
-        "yoga-om-layer"
-      ]
-    },
     "yoga-http-api": {
       "type": "registry",
       "version": "0.3.4",
@@ -1341,6 +2165,47 @@
         "variant",
         "yoga-json",
         "yoga-options"
+      ]
+    },
+    "yoga-http-mog": {
+      "type": "git",
+      "url": "https://github.com/rowtype-yoga/purescript-yoga-http-mog.git",
+      "rev": "efa4cfbb71559fe427875a22d7c3468fdf5c0aaa",
+      "dependencies": [
+        "aff",
+        "arrays",
+        "bifunctors",
+        "datetime",
+        "effect",
+        "either",
+        "exceptions",
+        "foldable-traversable",
+        "foreign",
+        "foreign-object",
+        "go-crypto",
+        "go-http",
+        "go-io",
+        "go-jwt",
+        "go-oauth",
+        "go-otel",
+        "maybe",
+        "mog",
+        "newtype",
+        "now",
+        "parallel",
+        "prelude",
+        "record",
+        "refs",
+        "strings",
+        "transformers",
+        "tuples",
+        "typelevel-prelude",
+        "unsafe-coerce",
+        "variant",
+        "yoga-http-api",
+        "yoga-json",
+        "yoga-om",
+        "yoga-om-layer"
       ]
     },
     "yoga-json": {
@@ -1415,9 +2280,9 @@
       ]
     },
     "yoga-om-layer": {
-      "type": "registry",
-      "version": "2.1.0",
-      "integrity": "sha256-4XxwLT/1JJQovIkH/qog5YRa4WcP8SbfKFrWs214/sQ=",
+      "type": "git",
+      "url": "https://github.com/rowtype-yoga/purescript-yoga-om-layer.git",
+      "rev": "eec69687c96412679d7dea9a96ef5cea537b69a0",
       "dependencies": [
         "aff",
         "aff-retry",
@@ -1426,6 +2291,7 @@
         "effect",
         "exceptions",
         "foldable-traversable",
+        "foreign",
         "maybe",
         "nullable",
         "ordered-collections",

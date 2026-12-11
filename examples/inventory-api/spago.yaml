@@ -11,12 +11,12 @@ package:
     - prelude
     - strings
     - tuples
-    - yoga-go-http-om
     - yoga-http-api
+    - yoga-http-mog
     - yoga-json
     - yoga-om
   run:
     main: Main
 workspace:
   packageSet:
-    url: https://raw.githubusercontent.com/rowtype-yoga/purescript-go-package-sets/go-0.1.18-20261126.3/packages.json
+    url: https://raw.githubusercontent.com/rowtype-yoga/purescript-go-package-sets/0c222f4637d0e86a51b7bbb1f005fa28430095f3/packages.json
